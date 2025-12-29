@@ -11,7 +11,7 @@ class UpdateBloc extends Bloc<UpdateEvent, UpdateState>{
   UpdateBloc(this.updateRepository):super(UpdateInitialState()){
     on<UpdateEventOnId>((event , emit) async {
       emit(UpdateLoaderState());
-      final data = await updateRepository.updateData(event.userId, event.date, event.category, event.description, event.amount);
+      final data = await updateRepository.updateData(event.mobNum,event.userId, event.date, event.category, event.description, event.amount);
       if(data is UpdateSuccess){
         emit(UpdateSuccessState(data));
       }else if(data is UpdateFail){

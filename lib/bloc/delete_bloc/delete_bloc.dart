@@ -13,7 +13,7 @@ class DeleteBloc extends Bloc<DeleteEvent, DeleteState>{
   DeleteBloc(this.deleteRepository):super(DeleteInitialState()){
     on<DeleteByIdEvent>((event , emit) async {
       emit(DeleteLoaderState());
-      final data = await deleteRepository.deleteData(event.userid);
+      final data = await deleteRepository.deleteData(event.mobNum,event.userid);
       if(data is DeleteSuccess){
         emit(DeleteSuccessState(data));
       }else if (data is DeleteFail){

@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tye/bloc/signup_bloc/signup_bloc.dart';
+import 'package:tye/presentation/login/login_page.dart';
+
+import '../../utils.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -12,64 +17,79 @@ class _SignupPageState extends State<SignupPage> {
   TextEditingController mobNumController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 30,),
-            Center(child: Icon(Icons.person, color: Colors.amber,weight: 20,size: 200,)),
-            SizedBox(height: 30,),
-            Center(child: Text("Sign Up", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),)),
-            SizedBox(height: 10,),
-            Text("Inorder to use this app please create an account", style: TextStyle(color: Colors.grey),),
-            SizedBox(height: 20,),
-            Text("Username"),
-            SizedBox(height: 5,),
-            TextField(
-              
-              controller: userNameController,
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.supervised_user_circle),
-                hint: Text("Enter name"),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(color: Colors.grey)
-                )
+    return BlocListener<SignUpBloc, SignUpState>(
+      listener: (BuildContext context, SignUpState state) { 
+        if(state is SignUpLoaderState){
+          showProgressDialog(context);
+        }else{
+          Navigator.pop(context);
+        }
+        if(state is SignUpSuccessState){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("USER CREATED SUCCESSFULLY")));
+          Navigator.push(context, MaterialPageRoute(builder: (context)=> LoginPage()));
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 30,),
+              Center(child: Icon(Icons.person, color: Colors.amber,weight: 20,size: 200,)),
+              SizedBox(height: 30,),
+              Center(child: Text("Sign Up", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),)),
+              SizedBox(height: 10,),
+              Text("Inorder to use this app please create an account", style: TextStyle(color: Colors.grey),),
+              SizedBox(height: 20,),
+              Text("Username"),
+              SizedBox(height: 5,),
+              TextField(
+                
+                controller: userNameController,
+                decoration: InputDecoration(
+                  prefixIcon: Icon(Icons.supervised_user_circle),
+                  hint: Text("Enter name"),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide(color: Colors.grey)
+                  )
+                ),
               ),
-            ),
-            SizedBox(height: 20,),
-            Text("Mobile number"),
-            SizedBox(height: 5,),
-            TextField(
-              maxLength: 10,
-              controller: mobNumController,
-              decoration: InputDecoration(
-                counterText: "",
-                prefixIcon: Icon((Icons.mobile_screen_share_rounded)),
-                hint: Text("Enter mobile number"),
-                border: OutlineInputBorder(
-                  borderSide: BorderSide(color:Colors.grey),
-                  borderRadius: BorderRadius.circular(10)
-                )
+              SizedBox(height: 20,),
+              Text("Mobile number"),
+              SizedBox(height: 5,),
+              TextField(
+                maxLength: 10,
+                controller: mobNumController,
+                decoration: InputDecoration(
+                  counterText: "",
+                  prefixIcon: Icon((Icons.mobile_screen_share_rounded)),
+                  hint: Text("Enter mobile number"),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color:Colors.grey),
+                    borderRadius: BorderRadius.circular(10)
+                  )
+                ),
               ),
-            ),
-            Spacer(flex: 1,),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(onPressed: (){},
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
-                    child: Text("Submit")),
+              Spacer(flex: 1,),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(onPressed: (){
+                    context.read<SignUpBloc>().add(DoSignUpEvent(userNameController.text, mobNumController.text));
+                  },
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                      child: Text("Submit")),
+                ),
               ),
-            ),
-            SizedBox(height: 30,)
-          ],
+              SizedBox(height: 30,)
+            ],
+          ),
         ),
       ),
     );

@@ -10,7 +10,7 @@ class ExpenseBloc extends Bloc<ExpenseEvent,ExpenseState>{
   ExpenseBloc(this.expenseRepository):super(ExpenseInitialSate()){
     on<ExpenseFetchEvent>((event, emit) async {
       emit(ExpenseLoaderState());
-      final data = await expenseRepository.fetchExpenses();
+      final data = await expenseRepository.fetchExpenses(event.mobNum);
 
       if(data is ExpenseSuccess){
         emit(ExpenseSuccessState(data));

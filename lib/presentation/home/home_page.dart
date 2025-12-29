@@ -5,7 +5,8 @@ import 'package:tye/model/expense_response/expense_model_success.dart';
 import 'package:tye/presentation/expense_creation/add_expense.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final String mobNum;
+  const HomePage({super.key, required this.mobNum});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -16,7 +17,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
 
-    context.read<ExpenseBloc>().add(ExpenseFetchEvent());
+    context.read<ExpenseBloc>().add(ExpenseFetchEvent(widget.mobNum));
   }
 
   @override
@@ -24,13 +25,17 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        leading:SizedBox(),
         title: Center(
-          child: Text(
-            "EXPENSES",
-            style: TextStyle(
-              color: Colors.black,
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(textAlign: TextAlign.center,
+              "EXPENSES",
+              style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.w700,
+                fontSize: 20,
+              ),
             ),
           ),
         ),
@@ -61,12 +66,13 @@ class _HomePageState extends State<HomePage> {
               }
               return Expanded(
                 child: ListView.builder(
+
                   itemCount: data?.length,
                   itemBuilder: (BuildContext context, int index) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
+                        horizontal: 5,
+                        vertical: 3,
                       ),
                       child: InkWell(
                         onTap: () {
@@ -75,28 +81,30 @@ class _HomePageState extends State<HomePage> {
                             MaterialPageRoute(
                               builder: (context) => AddExpense(
                                 type: "UPDATE",
-                                userid: data![index].id.toString(),
+                                userid: data![index].id.toString(), mobNUm: widget.mobNum,
                               ),
                             ),
                           ).then((_) {
                             context.read<ExpenseBloc>().add(
-                              ExpenseFetchEvent(),
+                              ExpenseFetchEvent(widget.mobNum),
                             );
                           });
                         },
                         child: Container(
                           width: double.infinity,
-                          height: 70,
+                        //  height: 50,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
+
+                            borderRadius: BorderRadius.circular(5),
                             color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12,
-                                spreadRadius: 2,
-                                blurRadius: 8,
-                              ),
-                            ],
+                            border: BoxBorder.all(color: Colors.grey.shade200, )
+                            // boxShadow: [
+                            //   BoxShadow(
+                            //     color: Colors.black12,
+                            //     spreadRadius: 1,
+                            //     blurRadius: 2,
+                            //   ),
+                            // ],
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
@@ -105,8 +113,8 @@ class _HomePageState extends State<HomePage> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Icon(
-                                  Icons.ac_unit_outlined,
-                                  color: Colors.blueAccent,
+                                  Icons.bookmark_add_sharp,
+                                  color: Colors.grey,
                                 ),
                                 SizedBox(width: 10),
                                 Column(
@@ -117,11 +125,11 @@ class _HomePageState extends State<HomePage> {
                                       data?[index].description.toString() ?? "",
                                       style: TextStyle(
                                         color: Colors.black,
-                                        fontSize: 16,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                    Text(data?[index].date.toString() ?? ""),
+                                    Text(data?[index].date.toString() ?? "", style: TextStyle(fontSize: 11),),
                                   ],
                                 ),
                                 Spacer(flex: 1),
@@ -130,7 +138,7 @@ class _HomePageState extends State<HomePage> {
                                   style: TextStyle(
                                     color: Colors.black,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 17,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -149,8 +157,8 @@ class _HomePageState extends State<HomePage> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
          // showProgressDialog(context);
-          Navigator.push(context, MaterialPageRoute(builder: (context)=> AddExpense(type: '', userid: '',))).then((_){
-            context.read<ExpenseBloc>().add(ExpenseFetchEvent());
+          Navigator.push(context, MaterialPageRoute(builder: (context)=> AddExpense(type: '', userid: '', mobNUm: widget.mobNum,))).then((_){
+            context.read<ExpenseBloc>().add(ExpenseFetchEvent(widget.mobNum));
           });
         },
         backgroundColor: Colors.green.shade50,

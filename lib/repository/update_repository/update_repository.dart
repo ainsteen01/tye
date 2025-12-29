@@ -7,6 +7,7 @@ import '../../model/update_model/update_success_model.dart';
 
 class UpdateRepository {
   Future<UpdateModel> updateData(
+    String mobNum,
     String id,
     String date,
     String type,
@@ -14,7 +15,7 @@ class UpdateRepository {
     double amount,
   ) async {
     final uri = Uri.parse(
-      "https://fastapi-supabase-qwzm.onrender.com/items/$id",
+      "https://fastapi-supabase-qwzm.onrender.com/items/$id?mobile=$mobNum",
     );
     final request = await http.put(
       uri,
@@ -33,6 +34,7 @@ print({
   "description": desc,
   "amount": amount,
 });
+print("response ${request.body}");
     final data = jsonDecode(request.body);
     if (request.statusCode == 200) {
       return UpdateSuccess(UpdateSuccessModel.fromJson(data));

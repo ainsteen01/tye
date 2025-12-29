@@ -7,8 +7,8 @@ void showProgressDialog(BuildContext context){
      title: Row(
        children: [
          CircularProgressIndicator(),
-         SizedBox(width: 10,),
-         Text("Please wait....")
+         SizedBox(width: 30,),
+         Text("Please wait....", style: TextStyle(fontSize: 15),)
        ],
      ),
    );

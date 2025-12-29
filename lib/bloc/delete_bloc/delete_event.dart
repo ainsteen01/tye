@@ -4,6 +4,7 @@ abstract class DeleteEvent{
 }
 
 class DeleteByIdEvent extends DeleteEvent{
+  final String mobNum;
   final String userid;
-  DeleteByIdEvent(this.userid);
+  DeleteByIdEvent(this.mobNum,this.userid);
 }

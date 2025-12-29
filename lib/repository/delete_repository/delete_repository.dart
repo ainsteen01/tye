@@ -5,12 +5,12 @@ import '../../model/delete_model/delete_model_fail.dart';
 import '../../model/delete_model/delete_model_success.dart';
 class DeleteRepository{
 
-  Future<DeleteModel> deleteData(String userid) async {
-    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items/$userid");
+  Future<DeleteModel> deleteData(String mobNum,String userid) async {
+    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items/$userid?mobile=$mobNum");
     final request  = await http.delete(uri,
     headers: {"Content-Type":"application/json"}
     );
-
+    print(uri);
     final data =  jsonDecode(request.body);
 
     if(request.statusCode == 200){

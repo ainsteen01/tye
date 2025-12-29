@@ -11,14 +11,15 @@ import '../../utils.dart';
 class AddExpense extends StatefulWidget {
   final String type;
   final String userid;
-  const AddExpense({super.key, required this.type, required this.userid});
+  final String mobNUm;
+  const AddExpense({super.key, required this.type, required this.userid, required this.mobNUm});
 
   @override
   State<AddExpense> createState() => _AddExpenseState();
 }
 
 class _AddExpenseState extends State<AddExpense> {
-
+bool? isLoading;
   String? selectedDate;
   TextEditingController typeController = TextEditingController();
   TextEditingController descController = TextEditingController();
@@ -44,7 +45,7 @@ class _AddExpenseState extends State<AddExpense> {
   void initState() {
     super.initState();
     if(widget.type == "UPDATE"){
-      context.read<SingleExpenseBloc>().add(SingleExpenseFetchEvent(widget.userid));
+      context.read<SingleExpenseBloc>().add(SingleExpenseFetchEvent(widget.mobNUm,widget.userid));
     }else{
       setState(() {
         selectedDate = "";
@@ -70,7 +71,10 @@ class _AddExpenseState extends State<AddExpense> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Center(child: Text("ADD EXPENSE",
+        title: Center(child:
+        Text(
+       widget.type == "UPDATE"?"EDIT EXPENSE":
+          "ADD EXPENSE",
           style: TextStyle(color: Colors.black,
               fontWeight: FontWeight.w700, fontSize: 20),)),
         backgroundColor: Colors.black12,
@@ -79,14 +83,35 @@ class _AddExpenseState extends State<AddExpense> {
 
       MultiBlocListener(
         listeners: [
+
+          BlocListener<SingleExpenseBloc , SingleExpenseState>(listener: (BuildContext context, SingleExpenseState state) {
+            if(state is SingleExpenseLoaderState){
+              isLoading = true;
+              showProgressDialog(context);
+            }else{
+              if(isLoading == true){
+                Navigator.pop(context);
+                isLoading = false;
+              }
+
+            }
+          },),
+
           BlocListener<ExpenseAddBloc, ExpAddState>(
             listener: (BuildContext context, ExpAddState state) {
-              if(state is SingleExpenseLoaderState){
+              if(state is ExpAddLoader){
+                isLoading = true;
                 showProgressDialog(context);
+              }else{
+                if(isLoading == true){
+                  Navigator.pop(context);
+                  isLoading = false;
+                }
+
               }
 
               if(state is ExpAddSuccessState){
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.addExpenseSuccess.addTransactionResponse.status, style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Add Data Success", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),)));
                 typeController.text = "";
                 descController.text = "";
                 amountController.text = "";
@@ -102,14 +127,39 @@ class _AddExpenseState extends State<AddExpense> {
           ),
 
           BlocListener<UpdateBloc, UpdateState>(listener: (BuildContext context, UpdateState state) {
+            if(state is UpdateLoaderState){
+              isLoading = true;
+              showProgressDialog(context);
+            }else{
+              if(isLoading == true){
+                Navigator.pop(context);
+                isLoading = false;
+              }
+            }
+
             if(state is UpdateSuccessState){
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.updateSuccess.updateSuccessModel.status)));
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Data Updated Successfully")));
+              typeController.text = "";
+              selectedDate = "";
+              descController.text = "";
+              amountController.text = "";
             }else if(state is UpdateFailState){
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.updateFail.updateFailModel.detail)));
             }
           },),
 
           BlocListener<DeleteBloc, DeleteState>(listener: (BuildContext context, DeleteState state) {
+            if(state is DeleteLoaderState){
+              isLoading = true;
+              showProgressDialog(context);
+            }else{
+              if(isLoading == true){
+                Navigator.pop(context);
+                isLoading = false;
+              }
+            }
+
+
             if(state is DeleteSuccessState){
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.deleteSuccess.deleteModelSuccess.status)));
               typeController.text = "";
@@ -216,8 +266,8 @@ class _AddExpenseState extends State<AddExpense> {
                         width: double.infinity,
                         child: ElevatedButton(onPressed: (){
                           widget.type == "UPDATE"?
-                          context.read<UpdateBloc>().add(UpdateEventOnId(data!.id.toString(), data.date, data.category, data.description, data.amount)):
-                          context.read<ExpenseAddBloc>().add(ExpenseAddEventAction(selectedDate.toString() , typeController.text, descController.text, double.parse(amountController.text)));
+                          context.read<UpdateBloc>().add(UpdateEventOnId(widget.mobNUm,data!.id.toString(), selectedDate.toString(), typeController.text, descController.text, double.parse(amountController.text.toString()))):
+                          context.read<ExpenseAddBloc>().add(ExpenseAddEventAction(widget.mobNUm,selectedDate.toString() , typeController.text, descController.text, double.parse(amountController.text)));
                         },
                             style: ElevatedButton.styleFrom(
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -238,7 +288,7 @@ class _AddExpenseState extends State<AddExpense> {
                         height: 50,
                         width: double.infinity,
                         child: ElevatedButton(onPressed: (){
-                          context.read<DeleteBloc>().add(DeleteByIdEvent(widget.userid));
+                          context.read<DeleteBloc>().add(DeleteByIdEvent(widget.mobNUm,widget.userid));
                         },
                             style: ElevatedButton.styleFrom(
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

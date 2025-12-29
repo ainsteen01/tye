@@ -1,5 +1,5 @@
 class UpdateSuccessModel {
-  final String status;
+  final int user_id;
   final int id;
   final DateTime date;
   final String category;
@@ -7,7 +7,7 @@ class UpdateSuccessModel {
   final double amount;
 
   UpdateSuccessModel({
-    required this.status,
+    required this.user_id,
     required this.id,
     required this.date,
     required this.category,
@@ -18,7 +18,7 @@ class UpdateSuccessModel {
   // Factory constructor from JSON
   factory UpdateSuccessModel.fromJson(Map<String, dynamic> json) {
     return UpdateSuccessModel(
-      status: json['status'] as String,
+      user_id: json['user_id'] as int,
       id: json['id'] as int,
       date: DateTime.parse(json['date'] as String),
       category: json['category'] as String,
@@ -30,7 +30,7 @@ class UpdateSuccessModel {
   // Convert to JSON
   Map<String, dynamic> toJson() {
     return {
-      'status': status,
+      'user_id': user_id,
       'id': id,
       'date': date.toIso8601String(),
       'category': category,
@@ -41,7 +41,7 @@ class UpdateSuccessModel {
 
   // Create a copy with updated values
   UpdateSuccessModel copyWith({
-    String? status,
+    int? user_id,
     int? id,
     DateTime? date,
     String? category,
@@ -49,7 +49,7 @@ class UpdateSuccessModel {
     double? amount,
   }) {
     return UpdateSuccessModel(
-      status: status ?? this.status,
+      user_id: user_id ?? this.user_id,
       id: id ?? this.id,
       date: date ?? this.date,
       category: category ?? this.category,
@@ -60,6 +60,6 @@ class UpdateSuccessModel {
 
   @override
   String toString() {
-    return 'Expense(status: $status, id: $id, date: $date, category: $category, description: $description, amount: $amount)';
+    return 'Expense(status: $user_id, id: $id, date: $date, category: $category, description: $description, amount: $amount)';
   }
 }

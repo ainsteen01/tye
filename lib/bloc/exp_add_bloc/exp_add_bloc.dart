@@ -14,7 +14,7 @@ class ExpenseAddBloc extends Bloc<ExpenseAddEvent, ExpAddState>{
     on<ExpenseAddEventAction>((event , emit) async {
       if(event.date.isNotEmpty && event.type.isNotEmpty && event.desc.isNotEmpty && event.amt!=null){
         emit(ExpAddLoader());
-        final data = await expenseRepository.addExpense(event.date, event.type, event.desc, event.amt);
+        final data = await expenseRepository.addExpense(event.mobNUm,event.date, event.type, event.desc, event.amt);
         if(data is AddExpenseSuccess){
           emit(ExpAddSuccessState(data));
         }else if(data is AddExpenseFail){

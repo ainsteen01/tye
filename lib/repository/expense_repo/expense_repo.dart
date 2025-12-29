@@ -5,8 +5,8 @@ import 'package:http/http.dart'as http;
 import '../../model/expense_response/expense_model_success.dart';
 
 class ExpenseRepository{
-  Future<ExpenseModel> fetchExpenses() async {
-    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items");
+  Future<ExpenseModel> fetchExpenses(String mobNum) async {
+    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items?mobile=$mobNum");
     final request = await http.get(uri);
 
     print("ExpenseRepository ${request.body}");

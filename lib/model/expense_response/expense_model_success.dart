@@ -5,6 +5,7 @@ class ExpenseSuccessModel {
   final String category;
   final String description;
   final double amount;
+  final int user_id;
 
   ExpenseSuccessModel({
     required this.id,
@@ -12,6 +13,7 @@ class ExpenseSuccessModel {
     required this.category,
     required this.description,
     required this.amount,
+    required this.user_id,
   });
 
   factory ExpenseSuccessModel.fromJson(Map<String, dynamic> json) {
@@ -21,6 +23,7 @@ class ExpenseSuccessModel {
       category: json['category'] as String,
       description: json['description'] as String,
       amount: (json['amount'] as num).toDouble(),
+      user_id: json['user_id'] as int,
     );
   }
 
@@ -31,6 +34,7 @@ class ExpenseSuccessModel {
       'category': category,
       'description': description,
       'amount': amount,
+      'user_id': user_id,
     };
   }
 }

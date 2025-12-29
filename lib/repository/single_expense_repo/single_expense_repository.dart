@@ -6,14 +6,14 @@ import '../../model/single_expense_model/single_expense_fail.dart';
 import '../../model/single_expense_model/single_expense_model.dart';
 
 class SingleExpenseRepository {
-  Future<SingleExpenseModel> fetchEachExpense(String userID) async {
-    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items/$userID");
+  Future<SingleExpenseModel> fetchEachExpense(String  mobNum,String userID) async {
+    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items/$userID?mobile=$mobNum");
     final request = await http.get(uri,
     headers: {"Content-Type":"application/json"}
     );
 
     var data = jsonDecode(request.body);
-
+print("SingleExpenseRepository : $uri");
     if(request.statusCode == 200){
       return SingleExpenseModelSuccess(SingleExpense.fromJson(data));
     }else{

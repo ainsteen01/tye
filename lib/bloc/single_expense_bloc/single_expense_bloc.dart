@@ -12,7 +12,7 @@ class SingleExpenseBloc extends Bloc<SingleExpenseEvent, SingleExpenseState>{
   SingleExpenseBloc(this.singleExpenseRepository):super(SingleExpenseInitialState()){
     on<SingleExpenseFetchEvent>((event,emit) async {
       emit(SingleExpenseLoaderState());
-      final data =  await singleExpenseRepository.fetchEachExpense(event.userId);
+      final data =  await singleExpenseRepository.fetchEachExpense(event.mobNum,event.userId);
       if(data is SingleExpenseModelSuccess){
         emit(SingleExpenseSuccessState(data));
       }else if(data is SingleExpenseModelFail){
