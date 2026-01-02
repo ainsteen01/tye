@@ -4,6 +4,7 @@ import 'package:tye/bloc/login_bloc/login_bloc.dart';
 import 'package:tye/presentation/home/home_page.dart';
 import 'package:tye/presentation/signup/signup_page.dart';
 
+import '../../shared.dart';
 import '../../utils.dart';
 
 class LoginPage extends StatefulWidget {
@@ -15,6 +16,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool _isDialogOpen = false;
+  SharedData shared= SharedData();
   TextEditingController mobNumController = TextEditingController();
 
   @override
@@ -33,6 +35,8 @@ class _LoginPageState extends State<LoginPage> {
 
 
         if(state is LoginSuccessState){
+          print("SET setLoginFlag and mobile number : ${mobNumController.text}");
+         setLoginFlag(true, mobNumController.text);
           Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage(mobNum: mobNumController.text ,)));
         }else if(state is LoginFailState){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.loginValidationFail.loginValidationFailModel.detail)));

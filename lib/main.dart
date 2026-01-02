@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
 import 'package:tye/bloc/delete_bloc/delete_bloc.dart';
 import 'package:tye/bloc/exp_add_bloc/exp_add_bloc.dart';
 import 'package:tye/bloc/expense_bloc/expense_bloc.dart';
@@ -9,6 +10,8 @@ import 'package:tye/bloc/single_expense_bloc/single_expense_bloc.dart';
 import 'package:tye/bloc/update_bloc/update_bloc.dart';
 import 'package:tye/presentation/home/home_page.dart';
 import 'package:tye/presentation/login/login_page.dart';
+import 'package:tye/presentation/splash/splash_screen.dart';
+import 'package:tye/repository/date_wise_transaction/date_wise_transaction_repository.dart';
 import 'package:tye/repository/delete_repository/delete_repository.dart';
 import 'package:tye/repository/expense_add_repo/expense_add_repo.dart';
 import 'package:tye/repository/expense_repo/expense_repo.dart';
@@ -16,6 +19,7 @@ import 'package:tye/repository/login_validator_repository/login_validator_reposi
 import 'package:tye/repository/signup_repository/signup_repository.dart';
 import 'package:tye/repository/single_expense_repo/single_expense_repository.dart';
 import 'package:tye/repository/update_repository/update_repository.dart';
+import 'package:tye/utils.dart';
 
 void main() {
   runApp(
@@ -26,7 +30,8 @@ void main() {
         RepositoryProvider(create: (_)=> DeleteRepository()),
         RepositoryProvider(create: (_)=>UpdateRepository()),
         RepositoryProvider(create: (_)=> LoginValidatorRepository()),
-        RepositoryProvider(create: (_)=>SignUpRepository())
+        RepositoryProvider(create: (_)=>SignUpRepository()),
+        RepositoryProvider(create: (_)=> DateWiseTransactionRepository())
       ],
       child: MultiBlocProvider(
         providers: [
@@ -38,8 +43,8 @@ void main() {
           BlocProvider(create: (context)=> DeleteBloc(context.read<DeleteRepository>())),
           BlocProvider(create: (context)=> UpdateBloc(context.read<UpdateRepository>())),
           BlocProvider(create: (context)=> LoginBloc(context.read<LoginValidatorRepository>())),
-          BlocProvider(create: (context)=> SignUpBloc(context.read<SignUpRepository>()))
-
+          BlocProvider(create: (context)=> SignUpBloc(context.read<SignUpRepository>())),
+          BlocProvider(create: (context)=> DateWiseBloc(context.read<DateWiseTransactionRepository>()))
         ],
         child: const MyApp(),
       ),
@@ -61,7 +66,8 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       //home: const ChatScreen(),
-      home: const LoginPage(),
+      home:SplashScreen()
+
     );
   }
 }

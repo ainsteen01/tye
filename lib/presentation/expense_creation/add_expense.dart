@@ -71,6 +71,7 @@ bool? isLoading;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Center(child:
         Text(
        widget.type == "UPDATE"?"EDIT EXPENSE":
