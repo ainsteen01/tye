@@ -1,5 +1,7 @@
+import 'package:d_chart/d_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sales_graph/flutter_sales_graph.dart';
 import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
 import 'package:tye/bloc/expense_bloc/expense_bloc.dart';
 import 'package:tye/model/expense_response/expense_model_success.dart';
@@ -16,6 +18,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
   @override
   void initState() {
     super.initState();
@@ -56,7 +59,58 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.black12,
       ),
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          BlocBuilder<DateWiseBloc, DateWiseState>(
+            builder: (BuildContext context, DateWiseState state) {
+              List<String> dtsUpdated = [];
+              List<double> amtUpdated = [];
+              if(state is DateWiseSuccessState){
+                var data = state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel;
+                for(var x in data){
+                  var day = x.date.day.toString();
+                  var month = x.date.month
+                      .toString();
+                  var year = x.date.year.toString();
+                  if (month.length == 1) {
+                    month = "0$month";
+                  }
+                  if (day.length == 1) {
+                    day = "0$day";
+                  }
+                  dtsUpdated.add("$year\n$month-$day");
+                  amtUpdated.add(x.totalAmount);
+                }
+              }
+
+              return SizedBox(
+
+                height: 250,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(
+                    width: dtsUpdated.length * 60.0, // 👈 bar width control
+                    child: DChartBarO(
+                      groupList: [
+                        OrdinalGroup(
+                          id: 'Sales',
+                          data: List.generate(dtsUpdated.length, (i) {
+                            return OrdinalData(
+                              domain: dtsUpdated[i],
+                              measure: amtUpdated[i],
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+
+            },
+
+          ),
           SizedBox(height: 20),
           BlocBuilder<ExpenseBloc, ExpenseState>(
             builder: (BuildContext context, ExpenseState state) {
@@ -123,9 +177,9 @@ class _HomePageState extends State<HomePage> {
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         data?[index].description.toString() ??
@@ -146,9 +200,9 @@ class _HomePageState extends State<HomePage> {
                                           List<String> dts = [];
                                           if (state is DateWiseSuccessState) {
                                             for (var x
-                                                in state
-                                                    .dateWiseTransactionSuccess
-                                                    .dateWiseTransactionSuccessModel) {
+                                            in state
+                                                .dateWiseTransactionSuccess
+                                                .dateWiseTransactionSuccessModel) {
                                               var day = x.date.day.toString();
                                               var month = x.date.month
                                                   .toString();
@@ -161,8 +215,10 @@ class _HomePageState extends State<HomePage> {
                                               }
                                               dts.add("$year-$month-$day");
                                             }
-                                           // print(dts);
+
+                                            // print(dts);
                                             for (var d in dts) {
+
                                               if (data![index].date == d &&
                                                   index < data.length - 1 &&
                                                   data[index].date !=
@@ -171,18 +227,18 @@ class _HomePageState extends State<HomePage> {
                                                   width: double.infinity,
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                          5,
-                                                        ),
+                                                    BorderRadius.circular(
+                                                      5,
+                                                    ),
                                                     color:
-                                                        Colors.orange.shade200,
+                                                    Colors.orange.shade200,
                                                   ),
                                                   child: Padding(
                                                     padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 5,
-                                                          vertical: 3,
-                                                        ),
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 5,
+                                                      vertical: 3,
+                                                    ),
                                                     child: Text(
                                                       "Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel[dts.indexOf(d)].totalAmount}",
                                                       style: TextStyle(
@@ -199,7 +255,7 @@ class _HomePageState extends State<HomePage> {
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
                                                   borderRadius:
-                                                      BorderRadius.circular(5),
+                                                  BorderRadius.circular(5),
                                                   color: Colors.orange.shade200,
                                                 ),
                                                 child: Padding(
