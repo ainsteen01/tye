@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
      };
     Future.delayed(Duration(milliseconds: 500), () {
       loginStatus == true
-          ? Navigator.push(
+          ? Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomePage(mobNum: mobNumber)),
       )

@@ -1,7 +1,7 @@
-import 'package:d_chart/d_chart.dart';
+import 'package:d_chart/commons/data_model/data_model.dart';
+import 'package:d_chart/ordinal/bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_sales_graph/flutter_sales_graph.dart';
 import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
 import 'package:tye/bloc/expense_bloc/expense_bloc.dart';
 import 'package:tye/model/expense_response/expense_model_success.dart';
@@ -66,25 +66,34 @@ class _HomePageState extends State<HomePage> {
             builder: (BuildContext context, DateWiseState state) {
               List<String> dtsUpdated = [];
               List<double> amtUpdated = [];
+
+
               if(state is DateWiseSuccessState){
                 var data = state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel;
                 for(var x in data){
                   var day = x.date.day.toString();
-                  var month = x.date.month
-                      .toString();
-                  var year = x.date.year.toString();
+                  var month = x.date.month.toString();
+                  var year = x.date.year.toString().replaceRange(0, 2, "");
                   if (month.length == 1) {
                     month = "0$month";
                   }
                   if (day.length == 1) {
                     day = "0$day";
                   }
-                  dtsUpdated.add("$year\n$month-$day");
+                 // dtsUpdated.add("$year\n$month-$day");
+                  dtsUpdated.add("$year/$month/$day");
                   amtUpdated.add(x.totalAmount);
                 }
               }
-
-              return SizedBox(
+              else if(state is DateWiseFailState){
+              
+                dtsUpdated = [];
+                 amtUpdated = [];
+              }
+              
+              return
+                dtsUpdated.isNotEmpty?
+                SizedBox(
 
                 height: 250,
                 child: SingleChildScrollView(
@@ -92,6 +101,7 @@ class _HomePageState extends State<HomePage> {
                   child: SizedBox(
                     width: dtsUpdated.length * 60.0, // 👈 bar width control
                     child: DChartBarO(
+
                       groupList: [
                         OrdinalGroup(
                           id: 'Sales',
@@ -106,7 +116,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
-              );
+              ):SizedBox(child: Center(child: Text("Please wait.....", style: TextStyle(color: Colors.grey, fontSize: 20),)),);
 
             },
 
@@ -154,6 +164,8 @@ class _HomePageState extends State<HomePage> {
                             context.read<ExpenseBloc>().add(
                               ExpenseFetchEvent(widget.mobNum),
                             );
+                            context.read<DateWiseBloc>().add(FetchDateWiseEvent(widget.mobNum));
+
                           });
                         },
                         child: Container(
@@ -312,6 +324,7 @@ class _HomePageState extends State<HomePage> {
                   AddExpense(type: '', userid: '', mobNUm: widget.mobNum),
             ),
           ).then((_) {
+            context.read<DateWiseBloc>().add(FetchDateWiseEvent(widget.mobNum));
             context.read<ExpenseBloc>().add(ExpenseFetchEvent(widget.mobNum));
           });
         },

@@ -11,6 +11,7 @@ class DateWiseBloc extends Bloc<DateWiseEvent, DateWiseState>{
   final DateWiseTransactionRepository dateWiseTransactionRepository;
   DateWiseBloc(this.dateWiseTransactionRepository):super(DateWiseInitialState()){
     on<FetchDateWiseEvent>((event , emit) async {
+      emit(DateWiseLoaderState());
       final data =  await dateWiseTransactionRepository.fetchDateWiseReport(event.mobNum);
       if(data is DateWiseTransactionSuccess){
         emit(DateWiseSuccessState(data));
