@@ -18,7 +18,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   @override
   void initState() {
     super.initState();
@@ -67,10 +66,14 @@ class _HomePageState extends State<HomePage> {
               List<String> dtsUpdated = [];
               List<double> amtUpdated = [];
 
-
-              if(state is DateWiseSuccessState){
-                var data = state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel;
-                for(var x in data){
+              if (state is DateWiseLoaderState) {
+                return Center(child: CircularProgressIndicator());
+              }
+              if (state is DateWiseSuccessState) {
+                var data = state
+                    .dateWiseTransactionSuccess
+                    .dateWiseTransactionSuccessModel;
+                for (var x in data) {
                   var day = x.date.day.toString();
                   var month = x.date.month.toString();
                   var year = x.date.year.toString().replaceRange(0, 2, "");
@@ -80,46 +83,48 @@ class _HomePageState extends State<HomePage> {
                   if (day.length == 1) {
                     day = "0$day";
                   }
-                 // dtsUpdated.add("$year\n$month-$day");
+                  // dtsUpdated.add("$year\n$month-$day");
                   dtsUpdated.add("$year/$month/$day");
                   amtUpdated.add(x.totalAmount);
                 }
-              }
-              else if(state is DateWiseFailState){
-              
+              } else if (state is DateWiseFailState) {
                 dtsUpdated = [];
-                 amtUpdated = [];
+                amtUpdated = [];
               }
-              
-              return
-                dtsUpdated.isNotEmpty?
-                SizedBox(
 
-                height: 250,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: SizedBox(
-                    width: dtsUpdated.length * 60.0, // 👈 bar width control
-                    child: DChartBarO(
-
-                      groupList: [
-                        OrdinalGroup(
-                          id: 'Sales',
-                          data: List.generate(dtsUpdated.length, (i) {
-                            return OrdinalData(
-                              domain: dtsUpdated[i],
-                              measure: amtUpdated[i],
-                            );
-                          }),
+              return dtsUpdated.isNotEmpty
+                  ? SizedBox(
+                      height: 250,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: SizedBox(
+                          width:
+                              dtsUpdated.length * 60.0, // 👈 bar width control
+                          child: DChartBarO(
+                            groupList: [
+                              OrdinalGroup(
+                                id: 'Sales',
+                                data: List.generate(dtsUpdated.length, (i) {
+                                  return OrdinalData(
+                                    domain: dtsUpdated[i],
+                                    measure: amtUpdated[i],
+                                  );
+                                }),
+                              ),
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-              ):SizedBox(child: Center(child: Text("Please wait.....", style: TextStyle(color: Colors.grey, fontSize: 20),)),);
-
+                      ),
+                    )
+                  : SizedBox(
+                      child: Center(
+                        child: Text(
+                          "Please wait.....",
+                          style: TextStyle(color: Colors.grey, fontSize: 20),
+                        ),
+                      ),
+                    );
             },
-
           ),
           SizedBox(height: 20),
           BlocBuilder<ExpenseBloc, ExpenseState>(
@@ -164,19 +169,21 @@ class _HomePageState extends State<HomePage> {
                             context.read<ExpenseBloc>().add(
                               ExpenseFetchEvent(widget.mobNum),
                             );
-                            context.read<DateWiseBloc>().add(FetchDateWiseEvent(widget.mobNum));
-
+                            context.read<DateWiseBloc>().add(
+                              FetchDateWiseEvent(widget.mobNum),
+                            );
                           });
                         },
                         child: Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.shade100),
                             borderRadius: BorderRadius.circular(5),
                             color: Colors.white,
                             // border: BorderSide.none
                           ),
                           child: Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.all(5.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -188,18 +195,16 @@ class _HomePageState extends State<HomePage> {
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         data?[index].description.toString() ??
                                             "",
                                         style: TextStyle(
                                           color: Colors.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
                                         ),
                                       ),
 
@@ -212,9 +217,9 @@ class _HomePageState extends State<HomePage> {
                                           List<String> dts = [];
                                           if (state is DateWiseSuccessState) {
                                             for (var x
-                                            in state
-                                                .dateWiseTransactionSuccess
-                                                .dateWiseTransactionSuccessModel) {
+                                                in state
+                                                    .dateWiseTransactionSuccess
+                                                    .dateWiseTransactionSuccessModel) {
                                               var day = x.date.day.toString();
                                               var month = x.date.month
                                                   .toString();
@@ -227,10 +232,7 @@ class _HomePageState extends State<HomePage> {
                                               }
                                               dts.add("$year-$month-$day");
                                             }
-
-                                            // print(dts);
                                             for (var d in dts) {
-
                                               if (data![index].date == d &&
                                                   index < data.length - 1 &&
                                                   data[index].date !=
@@ -238,37 +240,55 @@ class _HomePageState extends State<HomePage> {
                                                 return Container(
                                                   width: double.infinity,
                                                   decoration: BoxDecoration(
-                                                    borderRadius:
-                                                    BorderRadius.circular(
-                                                      5,
+                                                    border: Border.all(
+                                                      color: Colors.grey,
                                                     ),
-                                                    color:
-                                                    Colors.orange.shade200,
+                                                    boxShadow: [
+                                                      BoxShadow(
+                                                        color: Colors.black12,
+                                                        blurRadius: 8,
+                                                        spreadRadius: 2,
+                                                        offset: Offset(1, 0),
+                                                      ),
+                                                    ],
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          5,
+                                                        ),
+                                                    color: Colors.red.shade200,
                                                   ),
                                                   child: Padding(
                                                     padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 5,
-                                                      vertical: 3,
-                                                    ),
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 5,
+                                                          vertical: 3,
+                                                        ),
                                                     child: Text(
                                                       "Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel[dts.indexOf(d)].totalAmount}",
                                                       style: TextStyle(
-                                                        color: Colors.black,
-
+                                                        color: Colors.white,
                                                       ),
                                                     ),
                                                   ),
                                                 );
                                               }
                                             }
+
                                             if (index == data!.length - 1) {
                                               return Container(
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: Colors.black12,
+                                                      blurRadius: 8,
+                                                      spreadRadius: 2,
+                                                      offset: Offset(1, 0),
+                                                    ),
+                                                  ],
                                                   borderRadius:
-                                                  BorderRadius.circular(5),
-                                                  color: Colors.orange.shade200,
+                                                      BorderRadius.circular(5),
+                                                  color: Colors.red.shade200,
                                                 ),
                                                 child: Padding(
                                                   padding: const EdgeInsets.all(
@@ -277,8 +297,7 @@ class _HomePageState extends State<HomePage> {
                                                   child: Text(
                                                     "Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel.last.totalAmount}",
                                                     style: TextStyle(
-                                                      color: Colors.black,
-
+                                                      color: Colors.white,
                                                     ),
                                                   ),
                                                 ),
@@ -293,12 +312,19 @@ class _HomePageState extends State<HomePage> {
                                 ),
 
                                 Spacer(flex: 1),
-                                Text(
-                                  "₹ ${data?[index].amount.toString() ?? ""}",
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 13,
+                                Container(
+                                  padding: EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(5),
+                                    color: Colors.blue.shade50,
+                                  ),
+                                  child: Text(
+                                    "₹ ${data?[index].amount.toString() ?? ""}",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -315,8 +341,8 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
         onPressed: () {
-          // showProgressDialog(context);
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -328,8 +354,8 @@ class _HomePageState extends State<HomePage> {
             context.read<ExpenseBloc>().add(ExpenseFetchEvent(widget.mobNum));
           });
         },
-        backgroundColor: Colors.green.shade50,
-        child: Icon(Icons.add),
+        backgroundColor: Colors.grey.shade300,
+        child: Icon(Icons.add,color: Colors.black,),
       ),
     );
   }
