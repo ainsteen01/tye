@@ -1,8 +1,10 @@
 part of 'expense_bloc.dart';
 
-abstract class ExpenseEvent {}
+abstract class ExpenseEvent {
+  const ExpenseEvent();
+}
 
 class ExpenseFetchEvent extends ExpenseEvent {
-  String mobNum;
-  ExpenseFetchEvent(this.mobNum);
+  final String mobNum;
+  const ExpenseFetchEvent(this.mobNum);
 }

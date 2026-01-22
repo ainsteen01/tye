@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tye/presentation/login/login_page.dart';
+import '../../customer _list.dart';
 import '../../utils.dart';
 import '../home/home_page.dart';
 
@@ -60,10 +61,12 @@ class _SplashScreenState extends State<SplashScreen> {
           ? Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomePage(mobNum: mobNumber)),
+       // MaterialPageRoute(builder: (context) => CustomerList()),
       )
           : Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => LoginPage()),
+       // MaterialPageRoute(builder: (context) => CustomerList()),
       );
     });
   }

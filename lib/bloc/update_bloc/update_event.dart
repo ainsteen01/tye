@@ -1,5 +1,7 @@
 part of 'update_bloc.dart';
-abstract class UpdateEvent{}
+abstract class UpdateEvent{
+  const UpdateEvent();
+}
 
 class UpdateEventOnId extends UpdateEvent{
   final String mobNum;
@@ -8,6 +10,6 @@ class UpdateEventOnId extends UpdateEvent{
   final String category;
   final String description;
   final double amount;
-  UpdateEventOnId(this.mobNum,this.userId,  this.date,this.category, this.description, this.amount);
+  const UpdateEventOnId(this.mobNum,this.userId,  this.date,this.category, this.description, this.amount);
 
 }
