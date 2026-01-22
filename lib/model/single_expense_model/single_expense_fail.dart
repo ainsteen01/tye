@@ -1,7 +1,7 @@
 class SingleExpenseFailModel {
   final String detail;
 
-  SingleExpenseFailModel({
+  const SingleExpenseFailModel({
     required this.detail,
   });
 

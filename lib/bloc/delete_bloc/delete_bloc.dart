@@ -10,9 +10,9 @@ part 'delete_state.dart';
 
 class DeleteBloc extends Bloc<DeleteEvent, DeleteState>{
   final DeleteRepository deleteRepository;
-  DeleteBloc(this.deleteRepository):super(DeleteInitialState()){
+  DeleteBloc(this.deleteRepository):super(const DeleteInitialState()){
     on<DeleteByIdEvent>((event , emit) async {
-      emit(DeleteLoaderState());
+      emit(const DeleteLoaderState());
       final data = await deleteRepository.deleteData(event.mobNum,event.userid);
       if(data is DeleteSuccess){
         emit(DeleteSuccessState(data));

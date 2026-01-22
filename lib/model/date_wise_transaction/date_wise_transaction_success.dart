@@ -6,7 +6,7 @@ class DateWiseTransactionSuccessModel {
   final double totalAmount;
   final int transactionCount;
 
-  DateWiseTransactionSuccessModel({
+  const DateWiseTransactionSuccessModel({
     required this.date,
     required this.totalAmount,
     required this.transactionCount,
@@ -38,14 +38,14 @@ List<DateWiseTransactionSuccessModel> parseTransactionSummaries(String jsonStrin
 }
 
 // Usage
-void main() {
-  final jsonString = '''[... your JSON here ...]''';
-  final summaries = parseTransactionSummaries(jsonString);
-
-  // Access data
-  for (final summary in summaries) {
-    print('Date: ${summary.date}');
-    print('Total: \$${summary.totalAmount}');
-    print('Count: ${summary.transactionCount}');
-  }
-}
+// void main() {
+//   final jsonString = '''[... your JSON here ...]''';
+//   final summaries = parseTransactionSummaries(jsonString);
+//
+//   // Access data
+//   for (final summary in summaries) {
+//     print('Date: ${summary.date}');
+//     print('Total: \$${summary.totalAmount}');
+//     print('Count: ${summary.transactionCount}');
+//   }
+// }

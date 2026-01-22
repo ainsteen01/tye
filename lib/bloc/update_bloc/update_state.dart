@@ -1,18 +1,24 @@
 
 part of 'update_bloc.dart';
 
-abstract class UpdateState{}
+abstract class UpdateState{
+  const UpdateState();
+}
 
-class UpdateInitialState extends UpdateState{}
+class UpdateInitialState extends UpdateState{
+  const UpdateInitialState();
+}
 
-class UpdateLoaderState extends UpdateState{}
+class UpdateLoaderState extends UpdateState{
+  const UpdateLoaderState();
+}
 
 class UpdateSuccessState extends UpdateState{
   final UpdateSuccess updateSuccess;
-  UpdateSuccessState(this.updateSuccess);
+  const UpdateSuccessState(this.updateSuccess);
 }
 
 class UpdateFailState extends UpdateState{
   final UpdateFail updateFail;
-  UpdateFailState(this.updateFail);
+  const UpdateFailState(this.updateFail);
 }

@@ -8,9 +8,9 @@ part 'update_state.dart';
 
 class UpdateBloc extends Bloc<UpdateEvent, UpdateState>{
   final UpdateRepository updateRepository;
-  UpdateBloc(this.updateRepository):super(UpdateInitialState()){
+  UpdateBloc(this.updateRepository):super(const UpdateInitialState()){
     on<UpdateEventOnId>((event , emit) async {
-      emit(UpdateLoaderState());
+      emit(const UpdateLoaderState());
       final data = await updateRepository.updateData(event.mobNum,event.userId, event.date, event.category, event.description, event.amount);
       if(data is UpdateSuccess){
         emit(UpdateSuccessState(data));

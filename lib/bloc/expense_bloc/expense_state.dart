@@ -1,17 +1,23 @@
 part of 'expense_bloc.dart';
 
-abstract class ExpenseState {}
+abstract class ExpenseState {
+  const ExpenseState();
+}
 
-class ExpenseInitialSate extends ExpenseState {}
+class ExpenseInitialSate extends ExpenseState {
+  const ExpenseInitialSate();
+}
 
-class ExpenseLoaderState extends ExpenseState {}
+class ExpenseLoaderState extends ExpenseState {
+  const ExpenseLoaderState();
+}
 
 class ExpenseSuccessState extends ExpenseState {
   final ExpenseSuccess expenseSuccess;
-  ExpenseSuccessState(this.expenseSuccess);
+  const ExpenseSuccessState(this.expenseSuccess);
 }
 
 class ExpenseFailState extends ExpenseState {
   final ExpenseFail expenseFail;
-  ExpenseFailState(this.expenseFail);
+  const ExpenseFailState(this.expenseFail);
 }

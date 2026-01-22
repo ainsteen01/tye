@@ -1,7 +1,7 @@
 class UpdateFailModel {
   final String detail;
 
-  UpdateFailModel({
+  const UpdateFailModel({
     required this.detail,
   });
 

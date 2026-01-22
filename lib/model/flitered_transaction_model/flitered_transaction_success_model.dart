@@ -7,7 +7,7 @@ class FilteredTransactionSuccessModel {
   final int transactionCount;
   final List<TransactionItem> items;
 
-  FilteredTransactionSuccessModel({
+  const FilteredTransactionSuccessModel({
     required this.userId,
     required this.mobile,
     required this.startDate,
@@ -25,9 +25,13 @@ class FilteredTransactionSuccessModel {
       endDate: DateTime.parse(json['end_date'] as String),
       totalAmount: (json['total_amount'] as num).toDouble(),
       transactionCount: json['transaction_count'] as int,
-      items: (json['items'] as List)
+      // items: (json['items'] as List)
+      //     .map((item) => TransactionItem.fromJson(item))
+      //     .toList(),
+      items: (json['items'] as List<dynamic>? ?? [])
           .map((item) => TransactionItem.fromJson(item))
           .toList(),
+
     );
   }
 
@@ -52,7 +56,7 @@ class TransactionItem {
   final String description;
   final double amount;
 
-  TransactionItem({
+  const TransactionItem({
     required this.id,
     required this.userId,
     required this.date,

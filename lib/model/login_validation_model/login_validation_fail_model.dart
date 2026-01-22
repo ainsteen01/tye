@@ -1,7 +1,7 @@
 class LoginValidationFailModel {
   final String detail;
 
-  LoginValidationFailModel({required this.detail});
+  const LoginValidationFailModel({required this.detail});
 
   factory LoginValidationFailModel.fromJson(Map<String, dynamic> json) {
     return LoginValidationFailModel(

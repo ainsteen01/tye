@@ -6,7 +6,7 @@ class UpdateSuccessModel {
   final String description;
   final double amount;
 
-  UpdateSuccessModel({
+  const UpdateSuccessModel({
     required this.user_id,
     required this.id,
     required this.date,

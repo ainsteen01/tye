@@ -2,21 +2,24 @@
 part of 'delete_bloc.dart';
 
 abstract class DeleteState{
-
+const DeleteState();
 }
 
-class DeleteInitialState extends DeleteState{}
+class DeleteInitialState extends DeleteState{
+  const DeleteInitialState();
+}
 
 class DeleteLoaderState extends DeleteState{
+  const DeleteLoaderState();
 }
 
 class DeleteSuccessState extends DeleteState{
   final DeleteSuccess deleteSuccess;
-  DeleteSuccessState(this.deleteSuccess);
+  const DeleteSuccessState(this.deleteSuccess);
 
 }
 
 class DeleteFailState extends DeleteState{
   final DeleteFail deleteFail;
-  DeleteFailState(this.deleteFail);
+  const DeleteFailState(this.deleteFail);
 }

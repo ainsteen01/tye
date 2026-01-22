@@ -7,7 +7,7 @@ class ExpenseSuccessModel {
   final double amount;
   final int user_id;
 
-  ExpenseSuccessModel({
+  const ExpenseSuccessModel({
     required this.id,
     required this.date,
     required this.category,

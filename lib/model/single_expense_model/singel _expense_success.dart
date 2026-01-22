@@ -7,7 +7,7 @@ class SingleExpense {
   final String description;
   final double amount;
 
-  SingleExpense({
+  const SingleExpense({
     required this.id,
     required this.date,
     required this.category,

@@ -8,10 +8,10 @@ part 'signup_event.dart';
 part 'signup_state.dart';
 class SignUpBloc extends Bloc<SignUpEvent, SignUpState>{
   final SignUpRepository signUpRepository;
-  SignUpBloc(this.signUpRepository):super(SignUpInitialState()){
+  SignUpBloc(this.signUpRepository):super(const SignUpInitialState()){
     on<DoSignUpEvent>((event , emit) async {
       if(event.userName.isNotEmpty && event.mobNum.isNotEmpty){
-        emit(SignUpLoaderState());
+        emit(const SignUpLoaderState());
         final request = await signUpRepository.doSignUp(event.userName, event.mobNum);
         if(request is SignUpSuccess){
           emit(SignUpSuccessState(request));

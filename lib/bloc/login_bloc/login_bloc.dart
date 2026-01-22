@@ -7,10 +7,10 @@ part 'login_event.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState>{
   final LoginValidatorRepository loginValidatorRepository;
-  LoginBloc(this.loginValidatorRepository):super(LoginInitialState()){
+  LoginBloc(this.loginValidatorRepository):super(const LoginInitialState()){
     on<ValidateLoginEvent>((event , emit) async {
       if(event.mobNumber.isNotEmpty){
-        emit(LoginLoader());
+        emit(const LoginLoader());
         final request = await loginValidatorRepository.validateLogin(event.mobNumber);
         if(request is LoginValidationSuccess){
           emit(LoginSuccessState(request));

@@ -1,7 +1,9 @@
 part of 'login_bloc.dart';
-abstract class LoginEvent{}
+abstract class LoginEvent{
+  const LoginEvent();
+}
 
 class ValidateLoginEvent extends LoginEvent{
   final String mobNumber;
-  ValidateLoginEvent(this.mobNumber);
+  const ValidateLoginEvent(this.mobNumber);
 }

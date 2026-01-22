@@ -5,7 +5,7 @@ class AnalysisModelSuccess {
   final String? error;
   final ExpenseSummary expenseSummary;
 
-  AnalysisModelSuccess({
+  const AnalysisModelSuccess({
     required this.success,
     required this.analysis,
     required this.insights,
@@ -42,7 +42,7 @@ class Insights {
   final List<String> budgetingRecommendations;
   final List<String> savingsOpportunities;
 
-  Insights({
+  const Insights({
     required this.analysis,
     required this.spendingPatterns,
     required this.topCategories,
@@ -85,7 +85,7 @@ class CategoryInsight {
   final double percentage;
   final String insight;
 
-  CategoryInsight({
+  const CategoryInsight({
     required this.category,
     required this.percentage,
     required this.insight,
@@ -115,7 +115,7 @@ class ExpenseSummary {
   final int transactionCount;
   final String topCategory;
 
-  ExpenseSummary({
+  const ExpenseSummary({
     required this.user,
     required this.period,
     required this.totalAmount,

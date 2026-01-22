@@ -33,7 +33,7 @@ void main() {
   runApp(
     MultiRepositoryProvider(
       providers: [RepositoryProvider(create: (_) => ExpenseRepository()),
-      RepositoryProvider(create: (_)=> AddExpenseRepository()),
+       RepositoryProvider(create: (_)=> AddExpenseRepository()),
         RepositoryProvider(create: (_)=> SingleExpenseRepository()),
         RepositoryProvider(create: (_)=> DeleteRepository()),
         RepositoryProvider(create: (_)=>UpdateRepository()),
@@ -82,7 +82,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       //home: const LoginPage(),
-      home:SplashScreen()
+      home:const SplashScreen()
 
     );
   }

@@ -6,7 +6,7 @@ class LoginValidationSuccessModel {
   final double amount;
   final int userId;
 
-  LoginValidationSuccessModel({
+  const LoginValidationSuccessModel({
     required this.id,
     required this.date,
     required this.category,

@@ -1,22 +1,28 @@
 part of 'signup_bloc.dart';
 
-abstract class SignUpState{}
+abstract class SignUpState{
+  const SignUpState();
+}
 
-class SignUpInitialState extends SignUpState{}
+class SignUpInitialState extends SignUpState{
+  const SignUpInitialState();
+}
 
-class SignUpLoaderState extends SignUpState{}
+class SignUpLoaderState extends SignUpState{
+  const SignUpLoaderState();
+}
 
 class SignUpSuccessState extends SignUpState{
   final SignUpSuccess signUpSuccess;
-  SignUpSuccessState(this.signUpSuccess);
+  const SignUpSuccessState(this.signUpSuccess);
 }
 
 class SignUpFailState extends SignUpState{
   final SignUpFail signUpFail;
-  SignUpFailState(this.signUpFail);
+  const SignUpFailState(this.signUpFail);
 }
 
 class SignUpEmptyError extends SignUpState{
   final String error;
-  SignUpEmptyError(this.error);
+  const SignUpEmptyError(this.error);
 }

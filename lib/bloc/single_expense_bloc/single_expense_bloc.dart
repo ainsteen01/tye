@@ -9,9 +9,9 @@ part 'single_expense_state.dart';
 
 class SingleExpenseBloc extends Bloc<SingleExpenseEvent, SingleExpenseState>{
   final SingleExpenseRepository singleExpenseRepository;
-  SingleExpenseBloc(this.singleExpenseRepository):super(SingleExpenseInitialState()){
+  SingleExpenseBloc(this.singleExpenseRepository):super(const SingleExpenseInitialState()){
     on<SingleExpenseFetchEvent>((event,emit) async {
-      emit(SingleExpenseLoaderState());
+      emit(const SingleExpenseLoaderState());
       final data =  await singleExpenseRepository.fetchEachExpense(event.mobNum,event.userId);
       if(data is SingleExpenseModelSuccess){
         emit(SingleExpenseSuccessState(data));

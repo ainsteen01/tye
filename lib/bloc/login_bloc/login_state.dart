@@ -1,21 +1,27 @@
 part of 'login_bloc.dart';
-abstract class LoginState{}
+abstract class LoginState{
+  const LoginState();
+}
 
-class LoginInitialState extends LoginState{}
+class LoginInitialState extends LoginState{
+  const LoginInitialState();
+}
 
-class LoginLoader extends LoginState{}
+class LoginLoader extends LoginState{
+  const LoginLoader();
+}
 
 class LoginSuccessState extends LoginState{
   final LoginValidationSuccess loginValidationSuccess;
-  LoginSuccessState(this.loginValidationSuccess);
+  const LoginSuccessState(this.loginValidationSuccess);
 }
 
 class LoginFailState extends LoginState{
   final LoginValidationFail loginValidationFail;
-  LoginFailState(this.loginValidationFail);
+  const LoginFailState(this.loginValidationFail);
 }
 
 class LoginEmptyState extends LoginState{
   final String loginEmpty;
-  LoginEmptyState(this.loginEmpty);
+  const LoginEmptyState(this.loginEmpty);
 }
