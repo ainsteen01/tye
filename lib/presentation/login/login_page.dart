@@ -52,22 +52,22 @@ class _LoginPageState extends State<LoginPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 50,),
-              Center(child: Icon(Icons.login, color: Colors.amber,weight: 20,size: 150,)),
-              SizedBox(height: 30,),
-              Center(child: Text("Login", style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w700),)),
-              SizedBox(height: 30,),
-              Text("Enter Mobile number", style: TextStyle(color:  Colors.grey, fontSize: 17),),
-              SizedBox(height: 5,),
+              Center(child: Image.asset("assets/login_icon_new.jpg")),
+              Center(child: Text("Login", style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w800),)),
+              Divider(),
+              SizedBox(height: 20,),
+              Text("Enter Mobile number", style: TextStyle(color:  Colors.black, fontSize: 13),),
+              SizedBox(height: 10,),
               TextField(
                 maxLength: 10,
                 controller: mobNumController,
                 decoration: InputDecoration(
                     counterText: "",
-                    prefixIcon: Icon((Icons.mobile_screen_share_rounded)),
+                    prefixIcon: Icon((Icons.mobile_screen_share_rounded), color: Colors.blue,),
                     hint: Text("Enter mobile number"),
                     border: OutlineInputBorder(
-                        borderSide: BorderSide(color:Colors.grey),
-                        borderRadius: BorderRadius.circular(10)
+                      borderSide: BorderSide(color: Colors.black12),
+                        borderRadius: BorderRadius.circular(5)
                     )
                 ),
               ),
@@ -79,12 +79,12 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                    Text("Do not have an account", style: TextStyle(fontWeight: FontWeight.w300),),
+                    const Text("Do not have an account ? ", style: TextStyle(fontWeight: FontWeight.w300),),
                     InkWell(
                         onTap: (){
                           Navigator.push(context, MaterialPageRoute(builder: (context)=> SignupPage()));
                         },
-                        child: Text(" SIGNUP", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.w700),))
+                        child: const Text(" SIGNUP", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.w700),))
                   ],)
                   ),
               Spacer(flex: 1,),
@@ -97,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                     context.read<LoginBloc>().add(ValidateLoginEvent(mobNumController.text));
                   },
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
-                      child: Text("Submit")),
+                      child: const Text("Submit", style: TextStyle(fontWeight: FontWeight.w700),)),
                 ),
               ),
               SizedBox(height: 30,)

@@ -15,9 +15,13 @@ class FilterTransactionRepository {
 // print("$uri");
 // print("startDate $startDate");
 // print("end_date $endDate");
-    if(request.statusCode == 200){
+    var data = jsonDecode(request.body);
+    var s = data.toString();
+    if(request.statusCode == 200 && s.contains("description")){
+      print("success");
       return FilteredTransactionSuccess(FilteredTransactionSuccessModel.fromJson(jsonDecode(request.body)));
     }else{
+      print("fail");
       return FilteredTransactionFail(request.body);
     }
 

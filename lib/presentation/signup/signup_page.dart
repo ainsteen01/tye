@@ -18,15 +18,17 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SignUpBloc, SignUpState>(
-      listener: (BuildContext context, SignUpState state) { 
+      listener: (BuildContext context, SignUpState state) {
         if(state is SignUpLoaderState){
           showProgressDialog(context);
         }else{
-          Navigator.pop(context);
+        //  Navigator.pop(context);
         }
         if(state is SignUpSuccessState){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("USER CREATED SUCCESSFULLY")));
           Navigator.push(context, MaterialPageRoute(builder: (context)=> LoginPage()));
+        }else if (state is SignUpEmptyError){
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.error.toString())));
         }
       },
       child: Scaffold(
@@ -38,7 +40,7 @@ class _SignupPageState extends State<SignupPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 30,),
-              Center(child: Icon(Icons.person, color: Colors.amber,weight: 20,size: 200,)),
+              Center(child: Image.asset("assets/signup_image.jpg")),
               SizedBox(height: 30,),
               Center(child: Text("Sign Up", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),)),
               SizedBox(height: 10,),
@@ -47,7 +49,6 @@ class _SignupPageState extends State<SignupPage> {
               Text("Username"),
               SizedBox(height: 5,),
               TextField(
-                
                 controller: userNameController,
                 decoration: InputDecoration(
                   prefixIcon: Icon(Icons.supervised_user_circle),
