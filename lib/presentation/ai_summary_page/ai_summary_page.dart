@@ -28,7 +28,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         centerTitle: true,
-        title: Text(
+        title:const  Text(
           "Spending Insights",
           style: TextStyle(
             color: Colors.black,
@@ -43,7 +43,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
           builder: (BuildContext context, AnalysisState state) {
             if (state is AnalysisLoaderState) {
               return Center(
-                child: SizedBox(
+                child: const SizedBox(
                   width: 200,
                   height: 200,
                   child: Column(
@@ -51,7 +51,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       CircularProgressIndicator(),
-                      Center(child: Text("Spending report analysis is progress...",style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))],
+                      Center(child: const Text("Spending report analysis is progress...",style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))],
                   ),
                 ),
               );
@@ -81,7 +81,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             "Total Spend",
                             style: TextStyle(
                               color: Colors.blueGrey,
@@ -113,7 +113,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
                     //  height: 150,
@@ -134,7 +134,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             "AI Insight",
                             style: TextStyle(
                               color: Colors.blueGrey,
@@ -152,7 +152,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
                      // height: 150,
@@ -173,7 +173,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             "Spending Behaviour",
                             style: TextStyle(
                               color: Colors.blueGrey,
@@ -212,7 +212,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const  Text(
                             "Recommendations",
                             style: TextStyle(
                               color: Colors.blueGrey,
@@ -235,7 +235,7 @@ class _AiSummaryPageState extends State<AiSummaryPage> {
                 ),
               );
             }
-            return SizedBox.shrink();
+            return const SizedBox.shrink();
           },
         ),
       ),

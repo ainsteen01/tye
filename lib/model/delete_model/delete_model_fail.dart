@@ -1,7 +1,7 @@
 class DeleteModelError {
   final String detail;
 
-  DeleteModelError({
+  const DeleteModelError({
     required this.detail,
   });
 

@@ -188,8 +188,8 @@ bool? isLoading;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 20,),
-              Text("DATE"),
+              const SizedBox(height: 20,),
+              const Text("DATE"),
               Padding(
                 padding: const EdgeInsets.symmetric( vertical: 10),
                 child: InkWell(
@@ -210,14 +210,14 @@ bool? isLoading;
                   ),
                 ),
               ),
-              SizedBox(height: 20,),
-              Text("TYPE"),
+              const SizedBox(height: 20,),
+              const Text("TYPE"),
               Padding(
                 padding: const EdgeInsets.symmetric( vertical: 10),
                 child: TextField(
                   controller: typeController,
                   decoration: InputDecoration(
-                    hint: Text("Expense type"),
+                    hint: const Text("Expense type"),
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.grey),
                       borderRadius: BorderRadius.circular(5),
@@ -225,14 +225,14 @@ bool? isLoading;
                   ),
                 ),
               ),
-              SizedBox(height: 20,),
-              Text("DESCRIPTION"),
+              const SizedBox(height: 20,),
+              const Text("DESCRIPTION"),
               Padding(
                 padding: const EdgeInsets.symmetric( vertical: 10),
                 child: TextField(
                   controller: descController,
                   decoration: InputDecoration(
-                    hint: Text("Enter description"),
+                    hint: const Text("Enter description"),
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.grey),
                       borderRadius: BorderRadius.circular(5),
@@ -241,13 +241,13 @@ bool? isLoading;
                 ),
               ),
               SizedBox(height: 20,),
-              Text("AMOUNT"),Padding(
+              const  Text("AMOUNT"),Padding(
                 padding: const EdgeInsets.symmetric( vertical: 10),
                 child: TextField(
                   keyboardType: TextInputType.number,
                   controller: amountController,
                   decoration: InputDecoration(
-                    hint: Text("Enter amount"),
+                    hint: const Text("Enter amount"),
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.grey),
                       borderRadius: BorderRadius.circular(5),
@@ -294,11 +294,11 @@ bool? isLoading;
                             style: ElevatedButton.styleFrom(
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                 backgroundColor: Colors.red, foregroundColor: Colors.white),
-                            child: Text(
+                            child:const Text(
                                 "DELETE")),
                       ),
                     ),
-                  ):SizedBox()
+                  ):const SizedBox()
                 ],
               )
 

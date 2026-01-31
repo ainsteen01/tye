@@ -6,7 +6,7 @@ class AddTransactionResponse {
   final String description;
   final double amount;
 
-  AddTransactionResponse({
+  const AddTransactionResponse({
     required this.id,
     required this.userId,
     required this.date,

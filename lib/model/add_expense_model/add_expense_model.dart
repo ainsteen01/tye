@@ -1,13 +1,15 @@
 import 'add_expense_success_model.dart';
 
-sealed class AddExpenseModel{}
+sealed class AddExpenseModel{
+  const AddExpenseModel();
+}
 
 class AddExpenseSuccess extends AddExpenseModel{
   final AddTransactionResponse addTransactionResponse;
-  AddExpenseSuccess(this.addTransactionResponse);
+  const AddExpenseSuccess(this.addTransactionResponse);
 }
 
 class AddExpenseFail extends AddExpenseModel{
   final String error;
-  AddExpenseFail(this.error);
+  const AddExpenseFail(this.error);
 }

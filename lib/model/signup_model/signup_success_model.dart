@@ -4,7 +4,7 @@ class SignUpSuccessModel {
   final String role;
   final int id;
 
-  SignUpSuccessModel({
+  const SignUpSuccessModel({
     required this.name,
     required this.mobile,
     required this.role,

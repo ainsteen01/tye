@@ -639,33 +639,36 @@ class _HomePageState extends State<HomePage> {
             return dtsUpdated.isNotEmpty
                 ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: SizedBox(
-                      height: 250,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: SizedBox(
-                          width:
-                              dtsUpdated.length * 65.0, // 👈 bar width control
-                          child: DChartBarO(
-                            measureAxis: MeasureAxis(),
-                            allowSliding: true,
-                            animate: true,
-                            groupList: [
-                               OrdinalGroup(
-                                color: Colors.indigo.shade300,
-                                id: 'Sales',
-                                data: List.generate(dtsUpdated.length, (i) {
-                                  return OrdinalData(
-                                    domain: dtsUpdated[i],
-                                    measure: amtUpdated[i],
-                                  );
-                                }),
-                              ),
-                            ],
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 22),
+                      child: SizedBox(
+                          height: 250,
+                          child: SizedBox(
+                            width:
+                                dtsUpdated.length * 65.0, // 👈 bar width control
+                            child: DChartBarO(
+                              measureAxis: MeasureAxis(),
+                              allowSliding: true,
+                              animate: true,
+                              groupList: [
+                                 OrdinalGroup(
+                                  color: Colors.indigo.shade300,
+                                  id: 'Sales',
+                                  data: List.generate(dtsUpdated.length, (i) {
+                                    return OrdinalData(
+                                      domain: dtsUpdated[i],
+                                      measure: amtUpdated[i],
+                                    );
+                                  }),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
                     ),
+                  ),
                 )
                 : const SizedBox(
                     child: Center(

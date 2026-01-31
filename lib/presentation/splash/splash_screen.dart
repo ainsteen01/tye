@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:tye/presentation/login/login_page.dart';
-import '../../customer _list.dart';
 import '../../utils.dart';
 import '../home/home_page.dart';
 

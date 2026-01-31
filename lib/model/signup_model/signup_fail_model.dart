@@ -1,7 +1,7 @@
 class SignUpFailModel {
   final String detail;
 
-  SignUpFailModel({required this.detail});
+  const SignUpFailModel({required this.detail});
 
   factory SignUpFailModel.fromJson(Map<String, dynamic> json) {
     return SignUpFailModel(

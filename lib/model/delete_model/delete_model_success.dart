@@ -2,7 +2,7 @@ class DeleteModelSuccess {
   final String status;
   final int id;
 
-  DeleteModelSuccess({
+  const DeleteModelSuccess({
     required this.status,
     required this.id,
   });

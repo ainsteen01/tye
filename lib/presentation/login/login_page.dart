@@ -35,7 +35,7 @@ class _LoginPageState extends State<LoginPage> {
 
 
         if(state is LoginSuccessState){
-          print("SET setLoginFlag and mobile number : ${mobNumController.text}");
+         // print("SET setLoginFlag and mobile number : ${mobNumController.text}");
          setLoginFlag(true, mobNumController.text);
           Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage(mobNum: mobNumController.text ,)));
         }else if(state is LoginFailState){
@@ -53,10 +53,10 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               SizedBox(height: 50,),
               Center(child: Image.asset("assets/login_icon_new.jpg")),
-              Center(child: Text("Login", style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w800),)),
-              Divider(),
-              SizedBox(height: 20,),
-              Text("Enter Mobile number", style: TextStyle(color:  Colors.black, fontSize: 13),),
+              const Center(child: Text("Login", style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w800),)),
+              const Divider(),
+              const SizedBox(height: 20,),
+              const Text("Enter Mobile number", style: TextStyle(color:  Colors.black, fontSize: 13),),
               SizedBox(height: 10,),
               TextField(
                 maxLength: 10,
@@ -64,7 +64,7 @@ class _LoginPageState extends State<LoginPage> {
                 decoration: InputDecoration(
                     counterText: "",
                     prefixIcon: Icon((Icons.mobile_screen_share_rounded), color: Colors.blue,),
-                    hint: Text("Enter mobile number"),
+                    hint: const Text("Enter mobile number"),
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.black12),
                         borderRadius: BorderRadius.circular(5)
