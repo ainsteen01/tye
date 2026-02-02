@@ -1,9 +1,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../model/analysis_model/analysis_model.dart';
 import '../../repository/analysis_repository/analysis_repository.dart';
-
 part 'analysis_event.dart';
 part 'analysis_state.dart';
 

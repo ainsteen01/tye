@@ -25,7 +25,7 @@ class _SignupPageState extends State<SignupPage> {
         //  Navigator.pop(context);
         }
         if(state is SignUpSuccessState){
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("USER CREATED SUCCESSFULLY")));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text("USER CREATED SUCCESSFULLY")));
           Navigator.push(context, MaterialPageRoute(builder: (context)=> LoginPage()));
         }else if (state is SignUpEmptyError){
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.error.toString())));
@@ -42,7 +42,7 @@ class _SignupPageState extends State<SignupPage> {
              const SizedBox(height: 30,),
                Center(child: Image.asset("assets/signup_image.jpg")),
               const SizedBox(height: 30,),
-             const  Center(child: Text("Sign Up", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),)),
+              const  Center(child: Text("Sign Up", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w700),)),
               const SizedBox(height: 10,),
               const Text("Inorder to use this app please create an account", style: TextStyle(color: Colors.grey),),
               const SizedBox(height: 20,),

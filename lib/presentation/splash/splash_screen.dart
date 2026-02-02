@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
         crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-        Center(child: Image.asset("assets/tye_image.jpg"))
+        Center(child:  Image.asset("assets/tye_image.jpg"))
       ]),
     );
   }

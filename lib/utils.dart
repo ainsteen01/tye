@@ -3,6 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tye/presentation/splash/splash_screen.dart';
 
+const PlannerBoxName = "expensePlannerBox";
+const EmptyExpData = "No expenses found";
+const LOGGED_IN_STATUS = "LOGGED_IN_STATUS";
+const LOGGED_IN_MOB = "LOGGED_IN_MOB";
+const APP_NAME = "Tye";
+const APP_BASE_URL = "https://fastapi-supabase-qwzm.onrender.com/";
+
 void showProgressDialog(BuildContext context){
  showDialog(context: context, builder: (context){
    return AlertDialog(
@@ -53,18 +60,18 @@ void showExitDialog(BuildContext context){
 
 Future<void> setLoginFlag(value, mobNum) async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  await prefs.setBool("LOGGED_IN_STATUS", value);
-  await prefs.setString("LOGGED_IN_MOB", mobNum);
+  await prefs.setBool(LOGGED_IN_STATUS, value);
+  await prefs.setString(LOGGED_IN_MOB, mobNum);
 }
 
 Future<bool?> getLoginFlagStatus() async {
   final SharedPreferences  prefs = await SharedPreferences.getInstance();
-  return prefs.getBool("LOGGED_IN_STATUS");
+  return prefs.getBool(LOGGED_IN_STATUS);
 }
 
 Future<String?> getLoggedInNum() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  return prefs.getString("LOGGED_IN_MOB");
+  return prefs.getString(LOGGED_IN_MOB);
 }
 
 

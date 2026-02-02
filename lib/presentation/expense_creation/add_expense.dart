@@ -74,7 +74,7 @@ bool? isLoading;
         automaticallyImplyLeading: false,
         title: Center(child:
         Text(
-       widget.type == "UPDATE"?"EDIT EXPENSE":
+        widget.type == "UPDATE"?"EDIT EXPENSE":
           "ADD EXPENSE",
           style: TextStyle(color: Colors.black,
               fontWeight: FontWeight.w700, fontSize: 20),)),
@@ -112,7 +112,7 @@ bool? isLoading;
               }
 
               if(state is ExpAddSuccessState){
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Add Data Success", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),)));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text("Add Data Success", style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),)));
                 typeController.text = "";
                 descController.text = "";
                 amountController.text = "";
@@ -139,7 +139,7 @@ bool? isLoading;
             }
 
             if(state is UpdateSuccessState){
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Data Updated Successfully")));
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text("Data Updated Successfully")));
               typeController.text = "";
               selectedDate = "";
               descController.text = "";

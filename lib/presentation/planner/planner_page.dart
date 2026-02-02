@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
-
 import '../../hive/planner_type_adapter.dart';
+import '../../utils.dart';
 
 class PlannerPage extends StatefulWidget {
   const PlannerPage({super.key});
@@ -20,7 +19,7 @@ class _PlannerPageState extends State<PlannerPage> {
   bool _showBottomSheet = false;
   bool _updateBtnShow = false;
   int? indexToBeUpdated;
-  final box = Hive.box<PlannerTypeAdapter>("expensePlannerBox");
+  final box = Hive.box<PlannerTypeAdapter>(PlannerBoxName);
 
   @override
   void dispose() {

@@ -2,7 +2,6 @@ import 'package:d_chart/d_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
-import 'package:tye/bloc/expense_bloc/expense_bloc.dart';
 import 'package:tye/bloc/flitered_transaction_bloc/flitered_transaction_bloc.dart';
 import 'package:tye/presentation/ai_summary_page/ai_summary_page.dart';
 import 'package:tye/presentation/expense_creation/add_expense.dart';
@@ -12,6 +11,7 @@ import '../planner/planner_page.dart';
 
 class HomePage extends StatefulWidget {
   final String mobNum;
+
   const HomePage({super.key, required this.mobNum});
 
   @override
@@ -20,6 +20,12 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   String? dateType;
+  final String _thisWeek= "THIS_WEEK";
+  final String _today= "TODAY";
+  final String _thisMonth= "THIS_MONTH";
+  final String _thisMonthFilter= "THMN";
+  final String _thisWeekFilter= "THWK";
+
   List<String> dateCalculator(int dys) {
     List<String> ld = [];
     var td = DateTime.now();
@@ -34,7 +40,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     //dateCalculator(7);
-    dateType = "THIS_WEEK";
+    dateType = _thisWeek;
     context.read<FilterTransactionBloc>().add(
       FilterFetchTransaction(
         widget.mobNum,
@@ -320,13 +326,13 @@ class _HomePageState extends State<HomePage> {
                   .items;
             }else if(state is FilteredTransactionFailState){
               return const Expanded(
-                child: Center(child: Text("No expenses found")),
+                child: Center(child: Text(EmptyExpData)),
               );
             }
 
             if (data?.isEmpty == true) {
               return const Expanded(
-                child: Center(child: const Text("No expenses found")),
+                child: Center(child: const Text(EmptyExpData)),
               );
             }
             return Expanded(
@@ -545,7 +551,7 @@ class _HomePageState extends State<HomePage> {
             InkWell(
               onTap: () {
                 setState(() {
-                  dateType = "TODAY";
+                  dateType = _today;
                 });
                 context.read<FilterTransactionBloc>().add(
                   FilterFetchTransaction(
@@ -556,16 +562,16 @@ class _HomePageState extends State<HomePage> {
                 );
               },
               child: CircleAvatar(
-                backgroundColor: dateType == "TODAY"?Colors.grey:Colors.grey.shade300,
+                backgroundColor: dateType == _today?Colors.grey:Colors.grey.shade300,
                 radius: 25,
-                child:  Text("TODAY", style: TextStyle(fontSize: 12,
-                    color: dateType == "TODAY"?Colors.white:Colors.grey,fontWeight: FontWeight.w600)),
+                child:  Text(_today, style: TextStyle(fontSize: 12,
+                    color: dateType == _today?Colors.white:Colors.grey,fontWeight: FontWeight.w600)),
               ),
             ),
             InkWell(
               onTap: () {
                 setState(() {
-                  dateType = "THIS_WEEK";
+                  dateType = _thisWeek;
                 });
                 context.read<FilterTransactionBloc>().add(
                   FilterFetchTransaction(
@@ -576,15 +582,15 @@ class _HomePageState extends State<HomePage> {
                 );
               },
               child: CircleAvatar(
-                backgroundColor: dateType == "THIS_WEEK"?Colors.grey:Colors.grey.shade300,
+                backgroundColor: dateType == _thisWeek?Colors.grey:Colors.grey.shade300,
                 radius: 25,
-                child: Text("THWK", style: TextStyle(fontSize: 12, color: dateType == "THIS_WEEK"?Colors.white:Colors.grey,)),
+                child: Text(_thisWeekFilter, style: TextStyle(fontSize: 12, color: dateType == _thisWeek?Colors.white:Colors.grey,)),
               ),
             ),
             InkWell(
               onTap: () {
                 setState(() {
-                  dateType = "THIS_MONTH";
+                  dateType = _thisMonth;
                 });
                 context.read<FilterTransactionBloc>().add(
                   FilterFetchTransaction(
@@ -596,9 +602,9 @@ class _HomePageState extends State<HomePage> {
               },
 
               child: CircleAvatar(
-                backgroundColor: dateType == "THIS_MONTH"?Colors.grey:Colors.grey.shade300,
+                backgroundColor: dateType == _thisMonth?Colors.grey:Colors.grey.shade300,
                 radius: 25,
-                child: Text("THMN", style: TextStyle(fontSize: 12,color: dateType == "THIS_MONTH"?Colors.white:Colors.grey)),
+                child: Text(_thisMonthFilter, style: TextStyle(fontSize: 12,color: dateType == _thisMonth?Colors.white:Colors.grey)),
               ),
             ),
           ],
@@ -700,17 +706,17 @@ class _HomePageState extends State<HomePage> {
         onTap: () {
           //dateCalculator(7)[0],
           //         dateCalculator(7)[1],
-          String fdate =   dateType == "TODAY"
+          String fdate =   dateType == _today
               ? DateTime.now().toString().substring(0, 11).toString().trim()
-              : dateType == "THIS_WEEK"
+              : dateType == _thisWeek
               ? dateCalculator(7)[0].toString().trim()
-              : dateType == "THIS_MONTH"
+              : dateType == _thisMonth
               ? dateCalculator(30)[0].toString():"";
-          String tdate =   dateType == "TODAY"
+          String tdate =   dateType == _today
               ? DateTime.now().toString().substring(0, 11).toString().trim()
-              : dateType == "THIS_WEEK"
+              : dateType == _thisWeek
               ? dateCalculator(7)[1].toString().trim()
-              : dateType == "THIS_MONTH"
+              : dateType == _thisMonth
               ? dateCalculator(30)[1].toString().trim():"";
           Navigator.push(context, MaterialPageRoute(builder: (context)=> PlannerPage()));
           // Navigator.push(

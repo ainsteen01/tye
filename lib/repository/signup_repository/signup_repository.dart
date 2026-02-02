@@ -5,13 +5,14 @@ import '../../model/signup_model/signup_model.dart';
 import 'package:http/http.dart'as http;
 
 import '../../model/signup_model/signup_success_model.dart';
+import '../../utils.dart';
 
 class SignUpRepository{
   Future<SignUpModel> doSignUp(
       String userName, 
       String mobNum
       ) async {
-    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/users");
+    final uri = Uri.parse("${APP_BASE_URL}users");
     final request  = await http.post(uri ,
     body: jsonEncode({"name": userName, "mobile": mobNum, "role": "user"}),
       headers: {"Content-Type":"application/json"}

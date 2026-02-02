@@ -5,11 +5,12 @@ import '../../model/login_validation_model/login_validation_model.dart';
 import 'package:http/http.dart'as http;
 
 import '../../model/login_validation_model/login_validation_success.dart';
+import '../../utils.dart';
 
 class LoginValidatorRepository{
 
   Future<LoginValidationModel> validateLogin(String mobileNumber) async {
-    final uri = Uri.parse("https://fastapi-supabase-qwzm.onrender.com/items?mobile=$mobileNumber");
+    final uri = Uri.parse("${APP_BASE_URL}items?mobile=$mobileNumber");
     final request = await http.get(uri, headers: {"Content-Type":"application/json"});
     print(uri);
     print(request.body);
