@@ -8,6 +8,7 @@ import 'package:tye/presentation/ai_summary_page/ai_summary_page.dart';
 import 'package:tye/presentation/expense_creation/add_expense.dart';
 import '../../model/flitered_transaction_model/flitered_transaction_success_model.dart';
 import '../../utils.dart';
+import '../planner/planner_page.dart';
 
 class HomePage extends StatefulWidget {
   final String mobNum;
@@ -711,18 +712,19 @@ class _HomePageState extends State<HomePage> {
               ? dateCalculator(7)[1].toString().trim()
               : dateType == "THIS_MONTH"
               ? dateCalculator(30)[1].toString().trim():"";
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => AiSummaryPage(
-                mobNum: widget.mobNum,
-                fDate:fdate
-
-                ,
-                tDate:tdate,
-              ),
-            ),
-          );
+          Navigator.push(context, MaterialPageRoute(builder: (context)=> PlannerPage()));
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => AiSummaryPage(
+          //       mobNum: widget.mobNum,
+          //       fDate:fdate
+          //
+          //       ,
+          //       tDate:tdate,
+          //     ),
+          //   ),
+          // );
         },
         child:
         Padding(

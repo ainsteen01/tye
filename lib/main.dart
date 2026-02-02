@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:tye/bloc/analysis_bloc/analysis_bloc.dart';
 import 'package:tye/bloc/customer_list_bloc/customer_list_bloc.dart';
 import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
@@ -12,8 +14,10 @@ import 'package:tye/bloc/rdcl_duelist_bloc/rdcl_duelist_bloc.dart';
 import 'package:tye/bloc/signup_bloc/signup_bloc.dart';
 import 'package:tye/bloc/single_expense_bloc/single_expense_bloc.dart';
 import 'package:tye/bloc/update_bloc/update_bloc.dart';
+import 'package:tye/hive/planner_type_adapter.dart';
 import 'package:tye/presentation/home/home_page.dart';
 import 'package:tye/presentation/login/login_page.dart';
+import 'package:tye/presentation/planner/planner_page.dart';
 import 'package:tye/presentation/splash/splash_screen.dart';
 import 'package:tye/repository/analysis_repository/analysis_repository.dart';
 import 'package:tye/repository/customer_list_repo/customer_list_repo.dart';
@@ -29,7 +33,11 @@ import 'package:tye/repository/single_expense_repo/single_expense_repository.dar
 import 'package:tye/repository/update_repository/update_repository.dart';
 import 'package:tye/utils.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(PlannerTypeAdapterAdapter());
+  await Hive.openBox<PlannerTypeAdapter>("expensePlannerBox");
   runApp(
     MultiRepositoryProvider(
       providers: [RepositoryProvider(create: (_) => ExpenseRepository()),
@@ -81,8 +89,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      //home: const LoginPage(),
+
       home:const SplashScreen()
+     // home:const PlannerPage()
 
     );
   }
