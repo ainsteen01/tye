@@ -1,4 +1,5 @@
 import 'package:d_chart/d_chart.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tye/bloc/date_wise_bloc/date_wise_bloc.dart';
@@ -23,8 +24,8 @@ class _HomePageState extends State<HomePage> {
   final String _thisWeek= "THIS_WEEK";
   final String _today= "TODAY";
   final String _thisMonth= "THIS_MONTH";
-  final String _thisMonthFilter= "THMN";
-  final String _thisWeekFilter= "THWK";
+  final String _thisMonthFilter= "THIS MONTH";
+  final String _thisWeekFilter= "THIS WEEK";
 
   List<String> dateCalculator(int dys) {
     List<String> ld = [];
@@ -55,15 +56,18 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.green.shade50,
       appBar: buildAppBar(context),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          expenseListBlocBuilder(),
+          SizedBox(height: 10),
+          dateWiseRowWidget(context),
+          SizedBox(height: 10),
           chartViewBuilder(),
           SizedBox(height: 20),
-          dateWiseRowWidget(context),
           /* BlocBuilder<ExpenseBloc, ExpenseState>(
             builder: (BuildContext context, ExpenseState state) {
               List<ExpenseSuccessModel>? data;
@@ -275,7 +279,7 @@ class _HomePageState extends State<HomePage> {
               );
             },
           ),*/
-          expenseListBlocBuilder(),
+
         ],
       ),
       floatingActionButton: expenseAddButton(context),
@@ -299,8 +303,8 @@ class _HomePageState extends State<HomePage> {
           context.read<DateWiseBloc>().add(FetchDateWiseEvent(widget.mobNum));
         });
       },
-      backgroundColor: Colors.indigo.shade300,
-      child: Icon(Icons.add, color: Colors.white),
+      backgroundColor: Colors.green.shade200,
+      child: Icon(Icons.add, color: Colors.black),
     );
   }
 
@@ -342,7 +346,7 @@ class _HomePageState extends State<HomePage> {
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
-                      vertical: 5,
+                      vertical: 10,
                     ),
                     child: InkWell(
                       onTap: () {
@@ -366,23 +370,30 @@ class _HomePageState extends State<HomePage> {
                       child: Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.indigo.shade100),
+                         // border: Border.all(color: Colors.indigo.shade100),
                           borderRadius: BorderRadius.circular(10),
-                          color: Colors.indigo.shade50,
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(color: Colors.green.shade100, blurRadius: 5, spreadRadius: 2)
+                          ]
                           // border: BorderSide.none
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(10.0),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Icon(
-                                Icons.bookmark_add_sharp,
-                                color: Colors.indigo.shade300,
+                              CircleAvatar(
+                                backgroundColor: Colors.green.shade100,
+                                child: Icon(
+                                  Icons.bookmark_add_sharp,
+                                  color: Colors.green.shade300,
+                                ),
                               ),
                               SizedBox(width: 10),
-                              Expanded(
+                              SizedBox(
+width: 230,
                                 child: Column(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -405,7 +416,7 @@ class _HomePageState extends State<HomePage> {
                                             11,
                                           ) ??
                                           "",
-                                      style: TextStyle(fontSize: 11),
+                                      style: TextStyle(fontSize: 11, color: Colors.grey, fontWeight: FontWeight.w700),
                                     ),
                                     BlocBuilder<DateWiseBloc, DateWiseState>(
                                       builder: (BuildContext context, DateWiseState state) {
@@ -442,34 +453,34 @@ class _HomePageState extends State<HomePage> {
                                               return Container(
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                    color: Colors.grey,
-                                                  ),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.black12,
-                                                      blurRadius: 8,
-                                                      spreadRadius: 2,
-                                                      offset: Offset(1, 0),
-                                                    ),
-                                                  ],
+                                                  // border: Border.all(
+                                                  //   color: Colors.grey,
+                                                  // ),
+                                                  // boxShadow: [
+                                                  //   BoxShadow(
+                                                  //     color: Colors.black12,
+                                                  //     blurRadius: 8,
+                                                  //     spreadRadius: 2,
+                                                  //     offset: Offset(1, 0),
+                                                  //   ),
+                                                  // ],
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                        5,
+                                                        0,
                                                       ),
-                                                  color: Colors.red.shade400,
+                                                  color: Colors.white,
                                                 ),
                                                 child: Padding(
                                                   padding:
                                                       const EdgeInsets.symmetric(
-                                                        horizontal: 5,
-                                                        vertical: 3,
+                                                        horizontal: 0,
+                                                        vertical: 0,
                                                       ),
                                                   child: Text(
-                                                    "Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel[dts.indexOf(d)].totalAmount}",
+                                                    "Day wise Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel[dts.indexOf(d)].totalAmount}",
                                                     style: TextStyle(
                                                       fontSize: 10,
-                                                      color: Colors.white,fontWeight: FontWeight.w700
+                                                      color: Colors.black,fontWeight: FontWeight.w700
                                                     ),
                                                   ),
                                                 ),
@@ -481,27 +492,27 @@ class _HomePageState extends State<HomePage> {
                                             return Container(
                                               width: double.infinity,
                                               decoration: BoxDecoration(
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: Colors.black12,
-                                                    blurRadius: 8,
-                                                    spreadRadius: 2,
-                                                    offset: Offset(1, 0),
-                                                  ),
-                                                ],
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                color: Colors.red.shade400,
-                                              ),
+                                                // boxShadow: [
+                                                //   BoxShadow(
+                                                //     color: Colors.black12,
+                                                //     blurRadius: 8,
+                                                //     spreadRadius: 2,
+                                                //     offset: Offset(1, 0),
+                                                //   ),
+                                                // ],
+                                              //   borderRadius:
+                                              //       BorderRadius.circular(10),
+                                              //   color: Colors.red.shade400,
+                                               ),
                                               child: Padding(
                                                 padding: const EdgeInsets.all(
-                                                  8.0,
+                                                  0.0,
                                                 ),
                                                 child: Text(
                                                   "Expense : ${state.dateWiseTransactionSuccess.dateWiseTransactionSuccessModel[0].totalAmount}",
                                                   style: TextStyle(
                                                     fontSize: 10,
-                                                    color: Colors.white,fontWeight: FontWeight.w700
+                                                    color: Colors.black,fontWeight: FontWeight.w700
                                                   ),
                                                 ),
                                               ),
@@ -520,14 +531,14 @@ class _HomePageState extends State<HomePage> {
                                 padding: EdgeInsets.all(5),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(5),
-                                  color: Colors.indigo.shade100,
+                                //  color: Colors.indigo.shade100,
                                 ),
                                 child: Text(
                                   "₹ ${data?[index].amount.toString() ?? ""}",
                                   style: TextStyle(
-                                    color: Colors.indigo,
+                                    color: Colors.redAccent,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 13,
+                                    fontSize: 17,
                                   ),
                                 ),
                               ),
@@ -561,11 +572,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               },
-              child: CircleAvatar(
-                backgroundColor: dateType == _today?Colors.grey:Colors.grey.shade300,
-                radius: 25,
+              child: Container(
+               padding: EdgeInsets.all(10),
+               decoration: BoxDecoration(
+                 borderRadius: BorderRadius.circular(15),
+                 boxShadow: [
+                   BoxShadow(color: Colors.green.shade200, blurRadius: 8, spreadRadius: 2)
+                 ],
+                 color: dateType == _today?Colors.green:Colors.green.shade200,
+               ),
                 child:  Text(_today, style: TextStyle(fontSize: 12,
-                    color: dateType == _today?Colors.white:Colors.grey,fontWeight: FontWeight.w600)),
+                    color: dateType == _today?Colors.white:Colors.black,
+                    fontWeight:
+                    dateType ==_today?FontWeight.w600:FontWeight.w400)),
               ),
             ),
             InkWell(
@@ -581,10 +600,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               },
-              child: CircleAvatar(
-                backgroundColor: dateType == _thisWeek?Colors.grey:Colors.grey.shade300,
-                radius: 25,
-                child: Text(_thisWeekFilter, style: TextStyle(fontSize: 12, color: dateType == _thisWeek?Colors.white:Colors.grey,)),
+              child: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: [
+                    BoxShadow(color: Colors.green.shade200, blurRadius: 8, spreadRadius: 2)
+                  ],
+                  color: dateType == _thisWeek?Colors.green:Colors.green.shade200,
+                ),
+                child: Text(_thisWeekFilter, style: TextStyle(fontSize: 12,
+                  fontWeight:
+                  dateType ==_today?FontWeight.w600:FontWeight.w400,
+                  color: dateType == _thisWeek?Colors.white:Colors.black,)),
               ),
             ),
             InkWell(
@@ -601,10 +629,19 @@ class _HomePageState extends State<HomePage> {
                 );
               },
 
-              child: CircleAvatar(
-                backgroundColor: dateType == _thisMonth?Colors.grey:Colors.grey.shade300,
-                radius: 25,
-                child: Text(_thisMonthFilter, style: TextStyle(fontSize: 12,color: dateType == _thisMonth?Colors.white:Colors.grey)),
+              child: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: [
+                    BoxShadow(color: Colors.green.shade200, blurRadius: 8, spreadRadius: 2)
+                  ],
+                  color: dateType == _thisMonth?Colors.green:Colors.green.shade200,
+                ),
+                child: Text(_thisMonthFilter, style: TextStyle(fontSize: 12,
+                    fontWeight:
+                    dateType ==_today?FontWeight.w600:FontWeight.w400,
+                    color: dateType == _thisMonth?Colors.white:Colors.black)),
               ),
             ),
           ],
@@ -644,36 +681,81 @@ class _HomePageState extends State<HomePage> {
             }
 
             return dtsUpdated.isNotEmpty
-                ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 22),
-                      child: SizedBox(
-                          height: 250,
-                          child: SizedBox(
-                            width:
-                                dtsUpdated.length * 65.0, // 👈 bar width control
-                            child: DChartBarO(
-                              measureAxis: MeasureAxis(),
-                              allowSliding: true,
-                              animate: true,
-                              groupList: [
-                                 OrdinalGroup(
-                                  color: Colors.indigo.shade300,
-                                  id: 'Sales',
-                                  data: List.generate(dtsUpdated.length, (i) {
-                                    return OrdinalData(
-                                      domain: dtsUpdated[i],
-                                      measure: amtUpdated[i],
+                ?
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                  Colors.white, Colors.green.shade50
+                ])
+              ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child:
+                        SizedBox(
+                          height: 350,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: SizedBox(
+                              width: dtsUpdated.length * 80,
+                              child: BarChart(
+                                BarChartData(
+                                  alignment: BarChartAlignment.spaceEvenly,
+                                  barTouchData: BarTouchData(enabled: true),
+                                  titlesData: FlTitlesData(
+                                    leftTitles: AxisTitles(
+                                      sideTitles: SideTitles(
+                                        showTitles: true,
+                                        interval: 1500, // 👈 control step size (adjust as needed)
+                                        reservedSize: 40,
+                                        getTitlesWidget: (value, meta) {
+                                          return Text(
+                                            value.toInt().toString(), // 👈 NO "k"
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.black54,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+
+                                    bottomTitles: AxisTitles(
+                                      sideTitles: SideTitles(
+                                        showTitles: true,
+                                        getTitlesWidget: (value, meta) {
+                                          return Text(dtsUpdated[value.toInt()]);
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  barGroups: List.generate(dtsUpdated.length, (i) {
+                                    return BarChartGroupData(
+                                      x: i,
+                                      barRods: [
+                                        BarChartRodData(
+                                          toY: amtUpdated[i].toDouble(),
+                                          width: 30,
+                                          borderRadius: BorderRadius.circular(1),
+                                          color: Colors.green.shade200
+                                        ),
+                                      ],
                                     );
                                   }),
                                 ),
-                              ],
+                                swapAnimationDuration: const Duration(milliseconds: 200),
+                              ),
                             ),
                           ),
-                        ),
+                        )
+
+                      ),
                     ),
                   ),
                 )
@@ -698,7 +780,7 @@ class _HomePageState extends State<HomePage> {
             onTap: () {
               showExitDialog(context);
             },
-            child: Icon(Icons.logout_outlined, color: Colors.white),
+            child: Icon(Icons.logout_outlined, color: Colors.green),
           ),
         ),
       ],
@@ -736,8 +818,8 @@ class _HomePageState extends State<HomePage> {
         Padding(
           padding: const EdgeInsets.all(6.0),
           child: CircleAvatar(
-              backgroundColor: Colors.indigo.shade300,
-              child:  Icon(Icons.support_agent, color: Colors.white
+              backgroundColor: Colors.green.shade200,
+              child:  Icon(Icons.support_agent, color: Colors.green
             ,)
                    ),
         ),
@@ -749,13 +831,13 @@ class _HomePageState extends State<HomePage> {
           textAlign: TextAlign.center,
           "EXPENSES",
           style: TextStyle(
-            color: Colors.white,
+            color: Colors.black,
             fontWeight: FontWeight.w700,
             fontSize: 20,
           ),
         ),
       ),
-      backgroundColor: Colors.blue.shade300,
+      backgroundColor: Colors.green.shade100,
     );
   }
 }

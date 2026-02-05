@@ -71,6 +71,7 @@ bool? isLoading;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+
         automaticallyImplyLeading: false,
         title: Center(child:
         Text(
@@ -78,7 +79,7 @@ bool? isLoading;
           "ADD EXPENSE",
           style: TextStyle(color: Colors.black,
               fontWeight: FontWeight.w700, fontSize: 20),)),
-        backgroundColor: Colors.black12,
+        backgroundColor: Colors.green.shade100,
       ),
       body:
 
@@ -171,37 +172,62 @@ bool? isLoading;
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.deleteFail.deleteModelError.detail.toString())));
             }
           },)
-        ], child:  Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child:
-      BlocBuilder<SingleExpenseBloc, SingleExpenseState>(
-        builder: (BuildContext context, SingleExpenseState state) {
-          SingleExpense? data;
-          if(state is SingleExpenseSuccessState && widget.type =="UPDATE"){
-            data  =  state.singleExpenseModelSuccess.singleExpense;
+        ], child:  Container(
+       decoration: BoxDecoration(
+         gradient: LinearGradient(
+             begin: Alignment.topCenter,
+             end: Alignment.bottomCenter,
+             colors: [
+           Colors.green.shade100, Colors.white
+         ])
+       ),
+          child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child:
+                BlocBuilder<SingleExpenseBloc, SingleExpenseState>(
+          builder: (BuildContext context, SingleExpenseState state) {
+            SingleExpense? data;
+            if(state is SingleExpenseSuccessState && widget.type =="UPDATE"){
+              data  =  state.singleExpenseModelSuccess.singleExpense;
 
-            selectedDate = data.date.toString();
-            typeController.text = data.category.toString();
-            descController.text = data.description.toString();
-            amountController.text = data.amount.toString();
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20,),
-              const Text("DATE"),
-              Padding(
-                padding: const EdgeInsets.symmetric( vertical: 10),
-                child: InkWell(
-                  onTap: (){
-                    _selectDate(context);
-                  },
+              selectedDate = data.date.toString();
+              typeController.text = data.category.toString();
+              descController.text = data.description.toString();
+              amountController.text = data.amount.toString();
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20,),
+                const Text("DATE"),
+                Padding(
+                  padding: const EdgeInsets.symmetric( vertical: 10),
+                  child: InkWell(
+                    onTap: (){
+                      _selectDate(context);
+                    },
+                    child: TextField(
+                      enabled: false,
+                      decoration: InputDecoration(
+                        hint: Text(
+                            selectedDate.toString().isEmpty?
+                            "Date":selectedDate.toString()),
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20,),
+                const Text("TYPE"),
+                Padding(
+                  padding: const EdgeInsets.symmetric( vertical: 10),
                   child: TextField(
-                    enabled: false,
+                    controller: typeController,
                     decoration: InputDecoration(
-                      hint: Text(
-                          selectedDate.toString().isEmpty?
-                          "Date":selectedDate.toString()),
+                      hint: const Text("Expense type"),
                       border: OutlineInputBorder(
                         borderSide: BorderSide(color: Colors.grey),
                         borderRadius: BorderRadius.circular(5),
@@ -209,106 +235,91 @@ bool? isLoading;
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 20,),
-              const Text("TYPE"),
-              Padding(
-                padding: const EdgeInsets.symmetric( vertical: 10),
-                child: TextField(
-                  controller: typeController,
-                  decoration: InputDecoration(
-                    hint: const Text("Expense type"),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20,),
-              const Text("DESCRIPTION"),
-              Padding(
-                padding: const EdgeInsets.symmetric( vertical: 10),
-                child: TextField(
-                  controller: descController,
-                  decoration: InputDecoration(
-                    hint: const Text("Enter description"),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20,),
-              const  Text("AMOUNT"),Padding(
-                padding: const EdgeInsets.symmetric( vertical: 10),
-                child: TextField(
-                  keyboardType: TextInputType.number,
-                  controller: amountController,
-                  decoration: InputDecoration(
-                    hint: const Text("Enter amount"),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  ),
-                ),
-              ),
-              Spacer(flex: 1,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 50),
-                      child: SizedBox(
-                        height: 50,
-                        width: double.infinity,
-                        child: ElevatedButton(onPressed: (){
-                          widget.type == "UPDATE"?
-                          context.read<UpdateBloc>().add(UpdateEventOnId(widget.mobNUm,data!.id.toString(), selectedDate.toString(), typeController.text, descController.text, double.parse(amountController.text.toString()))):
-                          context.read<ExpenseAddBloc>().add(ExpenseAddEventAction(widget.mobNUm,selectedDate.toString() , typeController.text, descController.text, double.parse(amountController.text)));
-                        },
-                            style: ElevatedButton.styleFrom(
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                backgroundColor: Colors.green, foregroundColor: Colors.white),
-                            child: Text(
-
-                                widget.type== "UPDATE"?"UPDATE":
-                                "SUBMIT")),
+                const SizedBox(height: 20,),
+                const Text("DESCRIPTION"),
+                Padding(
+                  padding: const EdgeInsets.symmetric( vertical: 10),
+                  child: TextField(
+                    controller: descController,
+                    decoration: InputDecoration(
+                      hint: const Text("Enter description"),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                     ),
                   ),
-                  SizedBox(width: 10,),
-                  widget.type== "UPDATE"?
-                  Flexible(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 50),
-                      child: SizedBox(
-                        height: 50,
-                        width: double.infinity,
-                        child: ElevatedButton(onPressed: (){
-                          context.read<DeleteBloc>().add(DeleteByIdEvent(widget.mobNUm,widget.userid));
-                        },
-                            style: ElevatedButton.styleFrom(
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                backgroundColor: Colors.red, foregroundColor: Colors.white),
-                            child:const Text(
-                                "DELETE")),
+                ),
+                SizedBox(height: 20,),
+                const  Text("AMOUNT"),Padding(
+                  padding: const EdgeInsets.symmetric( vertical: 10),
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    controller: amountController,
+                    decoration: InputDecoration(
+                      hint: const Text("Enter amount"),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                     ),
-                  ):const SizedBox()
-                ],
-              )
+                  ),
+                ),
+                Spacer(flex: 1,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 50),
+                        child: SizedBox(
+                          height: 50,
+                          width: double.infinity,
+                          child: ElevatedButton(onPressed: (){
+                            widget.type == "UPDATE"?
+                            context.read<UpdateBloc>().add(UpdateEventOnId(widget.mobNUm,data!.id.toString(), selectedDate.toString(), typeController.text, descController.text, double.parse(amountController.text.toString()))):
+                            context.read<ExpenseAddBloc>().add(ExpenseAddEventAction(widget.mobNUm,selectedDate.toString() , typeController.text, descController.text, double.parse(amountController.text)));
+                          },
+                              style: ElevatedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  backgroundColor: Colors.green, foregroundColor: Colors.white),
+                              child: Text(
+
+                                  widget.type== "UPDATE"?"UPDATE":
+                                  "SUBMIT")),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 10,),
+                    widget.type== "UPDATE"?
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 50),
+                        child: SizedBox(
+                          height: 50,
+                          width: double.infinity,
+                          child: ElevatedButton(onPressed: (){
+                            context.read<DeleteBloc>().add(DeleteByIdEvent(widget.mobNUm,widget.userid));
+                          },
+                              style: ElevatedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  backgroundColor: Colors.red, foregroundColor: Colors.white),
+                              child:const Text(
+                                  "DELETE")),
+                        ),
+                      ),
+                    ):const SizedBox()
+                  ],
+                )
 
 
-            ],
-          );
-        },
+              ],
+            );
+          },
 
-      ),
-    ),
+                ),
+              ),
+        ),
 
 
       ),

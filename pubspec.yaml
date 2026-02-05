@@ -39,6 +39,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   http: ^1.6.0
   d_chart: ^2.0.0
+  fl_chart: ^0.66.0
   hive: ^2.2.3
   hive_flutter: ^1.1.0
 
